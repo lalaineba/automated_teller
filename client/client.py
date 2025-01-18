@@ -70,3 +70,14 @@ class Client:
         Returns:
             str: The first name of the client.
         """
+        return self.__first_name
+    
+    @property
+    def last_name(self) -> str:
+        """
+        Accessor for the last_name attribute.
+
+        Returns:
+            str: The last name of the client.
+        """
+        return self.__last_name
