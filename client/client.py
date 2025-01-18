@@ -42,18 +42,22 @@ class Client:
         else:
             raise ValueError("Last name cannot be blank.")
         
-        email_address = "email@pixell-river.com"
-
         try: 
             validated_email = validate_email(email_address, 
                                              check_deliverability = False)
+            email_address = "email@pixell-river.com"
+
         except EmailNotValidError as e:
             print(e)
-        # raise EmailValidError("Invalid email address.")
 
+        self.__email_address = email_address
+        """
         if isinstance (email_address, str):
             self.__email_address = email_address
         
+        else:
+            raise EmailNotValidError("Invalid email address.")
+        """   
 
     # ACCESSORS
     @property
@@ -94,6 +98,8 @@ class Client:
         Returns: 
             str: The email address of the client.
         """
+        return self.__email_address
+    
     def __str__(self) -> str:
         """
         Returns a string representation of the class instance.
