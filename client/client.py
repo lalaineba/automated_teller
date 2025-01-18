@@ -48,8 +48,12 @@ class Client:
             validated_email = validate_email(email_address, 
                                              check_deliverability = False)
         except EmailNotValidError as e:
-            print("Invalid email address.")
+            print(e)
         # raise EmailValidError("Invalid email address.")
+
+        if isinstance (email_address, str):
+            self.__email_address = email_address
+        
 
     # ACCESSORS
     @property
@@ -81,3 +85,21 @@ class Client:
             str: The last name of the client.
         """
         return self.__last_name
+    
+    @property
+    def email_address(self) -> str:
+        """
+        Accessor for the email_address attribute.
+
+        Returns: 
+            str: The email address of the client.
+        """
+    def __str__(self) -> str:
+        """
+        Returns a string representation of the class instance.
+
+        Returns:
+            str: The client instance formatted as a string.
+        """
+        return(f"{self.__last_name}, {self.__first_name}" 
+               + f"[{self.__client_number}] - {self.__email_address}")
