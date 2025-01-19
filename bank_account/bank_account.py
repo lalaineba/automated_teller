@@ -23,3 +23,18 @@ class BankAccount:
 
         Raises:
         """
+
+        if isinstance(account_number, int):
+            self.__account_number = account_number
+        else:
+            raise ValueError("Account number must be an integer.")
+        
+        if isinstance(client_number, int):
+            self.__client_number = client_number
+        else:
+            raise ValueError("Client number must be an integer.")
+        
+        if isinstance(balance, float):
+            self.__balance = float(balance)
+        else: 
+            balance = 0
