@@ -8,7 +8,7 @@ from email_validator import validate_email, EmailNotValidError
 
 class Client:
     """
-    Client class: maintain client data.
+    Client class: maintains client data.
     """
     def __init__(self, client_number: int, 
                  first_name: str, 
