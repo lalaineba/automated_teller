@@ -133,7 +133,14 @@ class BankAccount:
                              + "account balance: ${self.__balance}")
 
         self.__update_balance -= amount
-        
+    
+    def __str__(self) -> str:
+        """
+        Return a string representation of the bank_account object.
 
-        
+        Returns:
+            str: The bank_account instance formatted as a string.
+        """
+        return (f"Account Number: {self.__account_number} "
+                + f"Balance: ${self.__balance:,.2f}\n")
 
