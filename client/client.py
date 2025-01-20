@@ -25,8 +25,9 @@ class Client:
             email_address (str): A string value representing the client's 
                                  email address.
 
-        Raises: ValueError when client number is not an integer, first and last
-                names are blank, and email address is not valid.
+        Raises: 
+            ValueError: when client number is not an integer, first and last
+            names are blank, and email address is not valid.
         """
         if isinstance (client_number, int):
             self.__client_number = client_number
@@ -49,7 +50,7 @@ class Client:
             self.__email_address = validated_email.normalized
 
         except EmailNotValidError as e:
-            email_address = "email@pixell-river.com"
+            self.__email_address = "email@pixell-river.com"
 
         
         """
