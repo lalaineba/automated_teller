@@ -95,7 +95,7 @@ class BankAccount:
     def deposit(self, amount: float):
         """
         Deposit and update the balance of the BankAccount if the amount 
-        received is postive and valid. 
+        received is positive and valid. 
 
         Args:
             amount (float): The amount of transaction. 
@@ -103,14 +103,37 @@ class BankAccount:
         Raises:
             ValueError: When the amount received is non-numeric and negative.
         """
-        if not isinstance(amount, float):
+        if not isinstance(amount, (int, float)):
             raise ValueError("Deposit amount: {amount} must be numeric.")
 
         if amount < 0:
             raise ValueError("Deposit amount: ${amount} must be positive.")
         
         self.__update_balance += amount
+        
+    def withdraw(self, amount: float):
+        """
+        Withdraw and update the balance of the BankAccount if the amount 
+        received is positive and valid. 
 
+        Args:
+            amount (float): The amount of transaction. 
+
+        Raises:
+            ValueError: When the amount received is non-numeric and negative.
+        """
+        if not isinstance(amount, (int, float)):
+            raise ValueError("Withdraw amount: {amount} must be numeric.")
+
+        if amount < 0:
+            raise ValueError("Withdrawal amount: ${amount} must be positive.")
+
+        if amount > self.__balance:
+            raise ValueError("Withdrawal amount: ${amount} must not exceed the "
+                             + "account balance: ${self.__balance}")
+
+        self.__update_balance -= amount
+        
 
         
-    # def withdraw(self, amount: float):
+
