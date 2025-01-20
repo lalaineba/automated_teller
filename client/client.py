@@ -27,7 +27,9 @@ class Client:
 
         Raises: 
             ValueError: when client number is not an integer, first and last
-            names are blank, and email address is not valid.
+            names are blank.
+        
+        EmailNotValidError: invalid email is set to default email.
         """
         if isinstance (client_number, int):
             self.__client_number = client_number
@@ -51,15 +53,6 @@ class Client:
 
         except EmailNotValidError as e:
             self.__email_address = "email@pixell-river.com"
-
-        
-        """
-        if isinstance (email_address, str):
-            self.__email_address = email_address
-        
-        else:
-            raise EmailNotValidError("Invalid email address.")
-        """   
 
     # ACCESSORS
     @property

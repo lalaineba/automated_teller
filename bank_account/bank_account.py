@@ -84,13 +84,9 @@ class BankAccount:
             amount (float): The amount of transaction. 
             
         """
-        
-        if isinstance(amount, float):
+        if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
-            self.__update_balance = update_balance
-        
-        if not isinstance(amount, (int, float)):
-            self.__balance = balance
+            self.__balance = update_balance
     
     def deposit(self, amount: float):
         """

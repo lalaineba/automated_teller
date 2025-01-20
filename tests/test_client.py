@@ -10,7 +10,6 @@ __version__ = "1.0.0"
 
 import unittest
 from client.client import Client
-from email_validator import validate_email, EmailNotValidError
 
 class TestClient(unittest.TestCase):
     # setUp for test cases with repetitive preconditions.
@@ -46,10 +45,13 @@ class TestClient(unittest.TestCase):
         with self.assertRaises(ValueError):
             client = Client(17, "Caitlyn", "", "caitk@pixell-river.com")
 
-    def test_init_invalid_email_address_raises_emailnotvaliderror(self):
-        # Arrange, Act and Assert
-        with self.assertRaises(EmailNotValidError):
-            client = Client(17, "Caitlyn", "Kiramman", "caitk.pixell-river@com")
+    def test_init_invalid_email_address_sets_to_default(self):
+        # Arrange
+        client = Client(17, "Caitlyn", "Kiramman", "caitk.pixell-river@com")
+
+        # Act and Assert
+        self.assertEqual("email@pixell-river.com", 
+                         client._Client__email_address)
 
     def test_client_number_accessor_valid_client_number_returned(self):
         # Act and Assert
