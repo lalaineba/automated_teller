@@ -12,7 +12,7 @@ import unittest
 from client.client import Client
 from bank_account.bank_account import BankAccount
 
-class TestClient(unittest.TestCase):
+class TestBankAccount(unittest.TestCase):
     # setUp for test cases with repetitive preconditions.
     def setUp(self):
         self.bank_account = BankAccount(516, 17, 9900.00)
@@ -56,6 +56,14 @@ class TestClient(unittest.TestCase):
         self.assertEqual(9900.00, self.bank_account.balance)
 
     def test_update_balance_positive_amount_received_updates_balance_attribute(self):
+        # Arrange
+        update_balance = self.bank_account.update_balance(99)
+
+        # Act and Assert
+        self.assertEqual(9999.00, round(self.bank_account._BankAccount__balance, 2))
+        # self.assertEqual(update_balance, round(self.bank_account._BankAccount__balance, 2))
+
+
     # def test_update_balance_negative_amount_received_updates_balance_attribute(self):
 
 

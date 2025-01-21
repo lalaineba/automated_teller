@@ -74,7 +74,7 @@ class BankAccount:
         """
         return self.__balance
     
-    def update_balance(self, amount: float) -> None:
+    def update_balance(self, amount: float):
         """
         Update the balance of the BankAccount.
         Positive amount received is deposit and will be added to the current 
