@@ -8,7 +8,7 @@ from email_validator import validate_email, EmailNotValidError
 
 class Client:
     """
-    Client class: maintains client data.
+    Client class: Maintains client data.
     """
     def __init__(self, client_number: int, 
                  first_name: str, 
@@ -16,6 +16,7 @@ class Client:
                  email_address: str):
         """
         Initializes class attributes with argument values.
+
         Args:
             client_number (int): An integer value representing 
                                  the client number.
@@ -28,8 +29,7 @@ class Client:
         Raises: 
             ValueError: when client number is not an integer, first and last
             names are blank.
-        
-        EmailNotValidError: invalid email is set to default email.
+
         """
         if isinstance (client_number, int):
             self.__client_number = client_number

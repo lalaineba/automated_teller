@@ -5,8 +5,9 @@ Usage: To execute all tests in the terminal execute
 the following command:
     python -m unittest tests/test_client.py
 """
-__author__ = "Lalaine Balmediano"
+__author__ = "ACE Faculty"
 __version__ = "1.0.0"
+__credits__ = "Lalaine Balmediano"
 
 import unittest
 from client.client import Client

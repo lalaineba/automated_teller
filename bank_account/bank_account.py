@@ -4,28 +4,29 @@ Description: A class to manage bank account objects.
 __author__ = "Lalaine Balmediano"
 __version__ = "1.0.0"
 
+
 class BankAccount:
     """
-    Represents a bank account.
+    BankAccount class: Maintains bank account data.
     """
     def __init__(self, account_number: int,
                  client_number: int,
                  balance: float):
         """
-        Initializes a new bank account object with an account number, client 
-        number, and balance.
+        Initializes the class attributes with argument values.
         
         Args:
             account_number (int): An integer value representing the 
                                   bank account number.
-            client_number (int): An integer value representing the client number
-                                 representing the account holder.
+            client_number (int): An integer value representing the client 
+                                 number representing the account holder.
             balance (float): A float value representing the current balance of
                              the bank account.
 
         Raises:
-            ValueError: when the account number and client numbers are not 
+            ValueError: When the account number and client numbers are not 
                         integers.
+
         """
 
         if isinstance(account_number, int):
@@ -38,8 +39,9 @@ class BankAccount:
         else:
             raise ValueError("Client number must be an integer.")
         
-        if isinstance(balance, float):
+        if isinstance(balance, (int, float)):
             self.__balance = float(balance)
+
         else: 
             self.__balance = 0
     
@@ -74,6 +76,8 @@ class BankAccount:
         """
         return self.__balance
     
+    # MUTATORS
+    @balance.setter
     def update_balance(self, amount: float):
         """
         Update the balance of the BankAccount.
@@ -87,7 +91,8 @@ class BankAccount:
         if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
             self.__balance = update_balance
-    
+
+    @balance.setter
     def deposit(self, amount: float):
         """
         Deposit and update the balance of the BankAccount if the amount 
@@ -105,8 +110,9 @@ class BankAccount:
         if amount < 0:
             raise ValueError("Deposit amount: ${amount} must be positive.")
         
-        self.__update_balance += amount
+        self.update_balance += amount
         
+    @balance.setter
     def withdraw(self, amount: float):
         """
         Withdraw and update the balance of the BankAccount if the amount 
@@ -128,11 +134,11 @@ class BankAccount:
             raise ValueError("Withdrawal amount: ${amount} must not exceed the "
                              + "account balance: ${self.__balance}")
 
-        self.__update_balance -= amount
+        self.update_balance -= amount
     
     def __str__(self) -> str:
         """
-        Return a string representation of the bank_account object.
+        Return a string representation of the class instance.
 
         Returns:
             str: The bank_account instance formatted as a string.
