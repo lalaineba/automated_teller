@@ -110,8 +110,9 @@ class BankAccount:
         if amount < 0:
             raise ValueError("Deposit amount: ${amount} must be positive.")
         
-        self.update_balance += amount
-        
+        #self.update_balance += amount
+        self.__balance += amount
+
     @balance.setter
     def withdraw(self, amount: float):
         """
@@ -134,7 +135,8 @@ class BankAccount:
             raise ValueError("Withdrawal amount: ${amount} must not exceed the "
                              + "account balance: ${self.__balance}")
 
-        self.update_balance -= amount
+        #self.update_balance -= amount
+        self.__balance -= amount
     
     def __str__(self) -> str:
         """

@@ -17,3 +17,5 @@ classes will benefit from thorough unit testing, including unit test planning.
 
 ## Encapsulation
 [use this section to explain how Encapsulation was achieved in the BankAccount class.]
+
+encapsulation - so that private attributes is not accessible outside of class
