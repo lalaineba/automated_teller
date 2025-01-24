@@ -4,7 +4,6 @@ Description: A class to manage bank account objects.
 __author__ = "Lalaine Balmediano"
 __version__ = "1.0.0"
 
-
 class BankAccount:
     """
     BankAccount class: Maintains bank account data.
@@ -25,10 +24,8 @@ class BankAccount:
 
         Raises:
             ValueError: When the account number and client numbers are not 
-                        integers.
-
+            integers.
         """
-
         if isinstance(account_number, int):
             self.__account_number = account_number
         else:
@@ -41,7 +38,6 @@ class BankAccount:
         
         if isinstance(balance, (int, float)):
             self.__balance = float(balance)
-
         else: 
             self.__balance = 0
     
@@ -76,23 +72,18 @@ class BankAccount:
         """
         return self.__balance
     
-    # MUTATORS
-    @balance.setter
     def update_balance(self, amount: float):
         """
-        Update the balance of the BankAccount.
-        Positive amount received is deposit and will be added to the current 
-        account balance and negative amount received will reduce the balance.
+        Updates the balance of the BankAccount so that the amount received is 
+        added to the current account balance.
         
         Args: 
             amount (float): The amount of transaction. 
-            
         """
         if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
             self.__balance = update_balance
 
-    @balance.setter
     def deposit(self, amount: float):
         """
         Deposit and update the balance of the BankAccount if the amount 
@@ -105,15 +96,14 @@ class BankAccount:
             ValueError: When the amount received is non-numeric and negative.
         """
         if not isinstance(amount, (int, float)):
-            raise ValueError("Deposit amount: {amount} must be numeric.")
+            raise ValueError(f"Deposit amount: {amount} must be numeric.")
 
         if amount < 0:
-            raise ValueError("Deposit amount: ${amount} must be positive.")
+            raise ValueError(f"Deposit amount: "
+                             + f"${amount:,.2f} must be positive.")
         
-        #self.update_balance += amount
-        self.__balance += amount
+        self.update_balance(amount)
 
-    @balance.setter
     def withdraw(self, amount: float):
         """
         Withdraw and update the balance of the BankAccount if the amount 
@@ -123,27 +113,29 @@ class BankAccount:
             amount (float): The amount of transaction. 
 
         Raises:
-            ValueError: When the amount received is non-numeric and negative.
+            ValueError: When the amount received is non-numeric, negative, and 
+            has exceeded the current balance.
         """
         if not isinstance(amount, (int, float)):
-            raise ValueError("Withdraw amount: {amount} must be numeric.")
+            raise ValueError(f"Withdraw amount: {amount} must be numeric.")
 
         if amount < 0:
-            raise ValueError("Withdrawal amount: ${amount} must be positive.")
+            raise ValueError(f"Withdrawal amount: "
+                             + f"${amount:,.2f} must be positive.")
 
         if amount > self.__balance:
-            raise ValueError("Withdrawal amount: ${amount} must not exceed the "
-                             + "account balance: ${self.__balance}")
+            raise ValueError(f"Withdrawal amount: "
+                             + f"${amount:,.2f} must not exceed the "
+                             + f"account balance: ${self.__balance:,.2f}")
 
-        #self.update_balance -= amount
-        self.__balance -= amount
+        self.update_balance(-amount)
     
     def __str__(self) -> str:
         """
         Return a string representation of the class instance.
 
         Returns:
-            str: The bank_account instance formatted as a string.
+            str: A string representation of the account number and balance.
         """
         return (f"Account Number: {self.__account_number} "
                 + f"Balance: ${self.__balance:,.2f}\n")

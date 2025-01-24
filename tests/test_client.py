@@ -15,13 +15,12 @@ from client.client import Client
 class TestClient(unittest.TestCase):
     # setUp for test cases with repetitive preconditions.
     def setUp(self):
-        self.client = Client(17, "Caitlyn", 
-                             "Kiramman", "caitk@pixell-river.com")
+        self.client = Client(17, "Caitlyn", "Kiramman", 
+                             "caitk@pixell-river.com")
 
     def test_init_valid_arguments_attributes_set(self):
         # Arrange and Act
-        client = Client(17, "Caitlyn", 
-                        "Kiramman", "caitk@pixell-river.com")
+        client = Client(17, "Caitlyn", "Kiramman", "caitk@pixell-river.com")
         
         # Assert
         self.assertEqual(17, client._Client__client_number)
@@ -30,11 +29,11 @@ class TestClient(unittest.TestCase):
         self.assertEqual("caitk@pixell-river.com", 
                          client._Client__email_address)
     
-    def test_init_not_integer_client_number_raises_valueerror(self):
+    def test_init_invalid_client_number_raises_valueerror(self):
         # Arrange, Act and Assert 
         with self.assertRaises(ValueError): 
-            client = Client(1.7, "Caitlyn", 
-                            "Kiramman", "caitk@pixell-river.com")
+            client = Client(1.7, "Caitlyn", "Kiramman", 
+                            "caitk@pixell-river.com")
 
     def test_init_blank_first_name_raises_valueerror(self):
         # Arrange, Act and Assert

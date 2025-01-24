@@ -27,9 +27,8 @@ class Client:
                                  email address.
 
         Raises: 
-            ValueError: when client number is not an integer, first and last
-            names are blank.
-
+            ValueError: When the client number is not an integer, first name, 
+            and last name are blank.
         """
         if isinstance (client_number, int):
             self.__client_number = client_number

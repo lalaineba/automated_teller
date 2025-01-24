@@ -21,15 +21,15 @@ def main():
     # Use your own unique valid values for the inputs to the class.
     try:
         client = Client(17, "Caitlyn", "Kiramman", "caitk@pixell-river.com")
-    
+
     except ValueError as e:
         print(e)
 
     # 2. Declare a BankAccount object with an initial value of None.
     try:
-        empty_bank_account = BankAccount()
-    
-    except TypeError as e:
+        empty_bank_account = None
+
+    except ValueError as e:
         print(e)
 
     # 3. Using the bank_account object declared in step 2, code a statement 
@@ -51,10 +51,12 @@ def main():
     # Use an INVALID value (non-float) for the balance. 
     
     try: 
-        invalid_value = BankAccount(516, 17, "one")
+        invalid_balance = BankAccount(100, 17, "one")
 
     except ValueError as e:
         print(e)
+    
+    # bank_account = BankAccount(100, 17, "one")
 
     # 5. Code a statement which prints the Client instance created in step 1. 
     # Code a statement which prints the BankAccount instance created in step 3.
@@ -63,35 +65,35 @@ def main():
 
     # 6. Attempt to deposit a non-numeric value into the BankAccount create in step 3. 
     try:
-        bank_account.deposit = "one"
+        bank_account.deposit("one")
 
     except ValueError as e:
         print(e)
 
     # 7. Attempt to deposit a negative value into the BankAccount create in step 3. 
     try:
-        bank_account.deposit = -1
+        bank_account.deposit(-1)
     
     except ValueError as e:
         print(e)
 
     # 8. Attempt to withdraw a valid amount of your choice from the BankAccount create in step 3.
     try: 
-        bank_account.withdraw = 900.00
+        bank_account.withdraw(900.00)
     
     except ValueError as e:
         print(e)
 
     # 9. Attempt to withdraw a non-numeric value from the BankAccount create in step 3. 
     try: 
-        bank_account.withdraw = "one"
+        bank_account.withdraw("one")
 
     except ValueError as e:
         print(e)
 
     # 10. Attempt to withdraw a negative value from the BankAccount create in step 3. 
     try:
-        bank_account.withdraw = -1
+        bank_account.withdraw(-1)
 
     except ValueError as e:
         print(e)
@@ -99,15 +101,13 @@ def main():
     # 11. Attempt to withdraw a value from the BankAccount create in step 3 which 
     # exceeds the current balance of the account. 
     try:
-        bank_account.withdraw = 10000.00
+        bank_account.withdraw(10000.00)
 
     except ValueError as e:
         print(e)
  
     # 12. Code a statement which prints the BankAccount instance created in step 3. 
-    
-
-  
+    print(bank_account)
 
 
 if __name__ == "__main__":

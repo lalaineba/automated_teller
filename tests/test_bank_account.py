@@ -10,7 +10,6 @@ __version__ = "1.0.0"
 __credits__ = "Lalaine Balmediano"
 
 import unittest
-from client.client import Client
 from bank_account.bank_account import BankAccount
 
 class TestBankAccount(unittest.TestCase):
@@ -62,7 +61,7 @@ class TestBankAccount(unittest.TestCase):
         expected_value = positive_amount + self.bank_account.balance
 
         # Act 
-        self.bank_account.update_balance = positive_amount
+        self.bank_account.update_balance(positive_amount)
 
         # Assert
         self.assertEqual(expected_value, round(self.bank_account.balance, 2))
@@ -73,7 +72,7 @@ class TestBankAccount(unittest.TestCase):
         expected_value = negative_amount + self.bank_account.balance
 
         # Act
-        self.bank_account.update_balance = negative_amount
+        self.bank_account.update_balance(negative_amount)
 
         # Assert
         self.assertEqual(expected_value, round(self.bank_account.balance, 2))
@@ -84,11 +83,10 @@ class TestBankAccount(unittest.TestCase):
         expected_value = self.bank_account.balance
 
         #Act
-        self.bank_account.update_balance = non_numeric
+        self.bank_account.update_balance(non_numeric)
 
         # Assert
         self.assertEqual(expected_value, self.bank_account.balance)
-
     
     def test_deposit_method_valid_amount_provided_updates_balance(self):
         # Arrange
@@ -96,18 +94,18 @@ class TestBankAccount(unittest.TestCase):
         expected_value = valid_amount + self.bank_account.balance
 
         # Act 
-        self.bank_account.deposit = valid_amount
+        self.bank_account.deposit(valid_amount)
 
         # Assert
         self.assertEqual(expected_value, round(self.bank_account.balance, 2))
     
-    def test_deposit_method_negative_amount_raises_valueerror(self):
+    def test_deposit_method_negative_amount_provided_raises_valueerror(self):
         # Arrange
         negative_amount = -1
 
         # Act and Assert
         with self.assertRaises(ValueError):
-            self.bank_account.deposit = negative_amount
+            self.bank_account.deposit(negative_amount)
     
     def test_withdraw_method_valid_amount_provided_updates_balance(self):
         # Arrange
@@ -115,26 +113,26 @@ class TestBankAccount(unittest.TestCase):
         expected_value = self.bank_account.balance - valid_amount
 
         # Act
-        self.bank_account.withdraw = valid_amount
+        self.bank_account.withdraw(valid_amount)
 
         # Assert
         self.assertEqual(expected_value, round(self.bank_account.balance, 2))
     
-    def test_withdraw_method_negative_amount_raises_valueerror(self):
+    def test_withdraw_method_negative_amount_provided_raises_valueerror(self):
         # Arrange
         negative_amount = -1
 
         # Act and Assert
         with self.assertRaises(ValueError):
-            self.bank_account.withdraw = negative_amount
+            self.bank_account.withdraw(negative_amount)
     
-    def test_withdraw_method_exceeding_amount_raises_valueerror(self):
+    def test_withdraw_method_exceeding_amount_provided_raises_valueerror(self):
         # Arrange
         exceeding_amount = 10000.00
 
         # Act and Assert
         with self.assertRaises(ValueError):
-            self.bank_account.withdraw = exceeding_amount
+            self.bank_account.withdraw(exceeding_amount)
 
     def test_str_valid_input_returns_formatted_string(self):
         # Arrange
