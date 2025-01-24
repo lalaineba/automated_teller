@@ -16,6 +16,6 @@ private attributes and public accessors and mutators. Additionally, these
 classes will benefit from thorough unit testing, including unit test planning. 
 
 ## Encapsulation
-[use this section to explain how Encapsulation was achieved in the BankAccount class.]
-Encapsulation was achieved by...
-encapsulation - so that private attributes is not accessible outside of class
+Encapsulation was achieved in the BankAccount class by grouping the attributes 
+and methods within a single class. By doing encapsulation, the private 
+attributes will not be not accessible outside of class.
