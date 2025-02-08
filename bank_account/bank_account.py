@@ -2,15 +2,20 @@
 Description: A class to manage bank account objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
-class BankAccount:
+from abc import ABC, abstractmethod
+from datetime import date
+
+class BankAccount(ABC):
     """
     BankAccount class: Maintains bank account data.
     """
-    def __init__(self, account_number: int,
+    def __init__(self, BASE_SERVICE_CHARGE: float,
+                 account_number: int,
                  client_number: int,
-                 balance: float):
+                 balance: float,
+                 date_created: date):
         """
         Initializes the class attributes with argument values.
         
@@ -21,6 +26,8 @@ class BankAccount:
                                  number representing the account holder.
             balance (float): A float value representing the current balance of
                              the bank account.
+            BASE_SERVICE_CHARGE (float): 
+            date_created (date): Represents a date in the calendar.
 
         Raises:
             ValueError: When the account number and client numbers are not 
@@ -40,7 +47,12 @@ class BankAccount:
             self.__balance = float(balance)
         else: 
             self.__balance = 0
-    
+        
+        if isinstance(date_created, date):
+            self._date_created = date_created
+        else:
+            self._date_created = date.today()
+            
     # ACCESSORS
     @property
     def account_number(self) -> int:
@@ -140,3 +152,10 @@ class BankAccount:
         return (f"Account Number: {self.__account_number} "
                 + f"Balance: ${self.__balance:,.2f}\n")
 
+    @abstractmethod
+    def get_service_charges(self) -> float:
+        """
+        Returns the calculated service charges that a BankAccount will incur.
+        To be implemented in subclasses.
+        """
+        pass
