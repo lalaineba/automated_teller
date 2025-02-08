@@ -26,7 +26,8 @@ class BankAccount(ABC):
                                  number representing the account holder.
             balance (float): A float value representing the current balance of
                              the bank account.
-            BASE_SERVICE_CHARGE (float): 
+            BASE_SERVICE_CHARGE (float): A float value representing the base 
+                                        service charge for the transaction.
             date_created (date): Represents a date in the calendar.
 
         Raises:
@@ -48,6 +49,8 @@ class BankAccount(ABC):
         else: 
             self.__balance = 0
         
+        BASE_SERVICE_CHARGE = 0.50
+
         if isinstance(date_created, date):
             self._date_created = date_created
         else:
