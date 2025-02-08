@@ -15,6 +15,14 @@ Specifically, these classes will incorporate encapsulation through the use of
 private attributes and public accessors and mutators. Additionally, these 
 classes will benefit from thorough unit testing, including unit test planning. 
 
+Assignment 2: Abstraction, Inheritance and Polymorphism
+The BankAccount class will be used as a superclass from which more specific 
+subclasses will be derived. Each subclass will inherit attributes and methods 
+from the superclass, and will incorporate functionality specific to the 
+subclass. Polymorphism will be realized by having each subclass provide their 
+own unique implementation to a superclass method. Unit testing in this 
+assignment will be limited to verifying the expected polymorphic behaviour.
+
 ## Encapsulation
 Encapsulation was achieved in the BankAccount class by grouping the attributes 
 and methods within a single class. By doing encapsulation, the private 
