@@ -63,3 +63,20 @@ class ChequingAccount(BankAccount):
                 + f"Overdraft Rate: {self.__overdraft_rate * 10:,.2f}% "
                 + f"Account Type: Chequing")
     
+    def get_service_charges(self) -> float:
+        """
+        Adds service charges based on the requirements.
+
+        Returns:
+            float:
+        """
+        BASE_SERVICE_CHARGE = 0.50
+
+        if self.__balance >= self.__overdraft_limit: 
+            get_service_charges = BASE_SERVICE_CHARGE
+        
+        if self.__balance < self.__overdraft_limit:
+            get_service_charges = BASE_SERVICE_CHARGE + \
+                                  (self.__overdraft_limit - self.__balance) * \
+                                  self.__overdraft_rate
+            return get_service_charges
