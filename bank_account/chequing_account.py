@@ -16,7 +16,7 @@ class ChequingAccount(BankAccount):
                  balance: float,
                  date_created: date,
                  overdraft_limit: float,
-                 overdraft_rate: float,):
+                 overdraft_rate: float):
         """
         Initializes the class attributes with the argument values.
         Args:
@@ -26,8 +26,6 @@ class ChequingAccount(BankAccount):
             number representing the account holder.
             balance (float): A float value representing the current balance of
             the bank account.
-            BASE_SERVICE_CHARGE (float): A float value representing the base 
-            service charge for the transaction.
             date_created (date): Represents a date in the calendar.
             overdraft_limit (float): A float value representing the maximum 
             amount a balance can be overdrawm (below 0.00) before overdraft 
@@ -41,15 +39,15 @@ class ChequingAccount(BankAccount):
         """
         super().__init__(account_number, client_number, balance, date_created)
 
-        if isinstance(overdraft_limit, int, float):
+        if isinstance(overdraft_limit, float):
             self.__overdraft_limit = float(overdraft_limit)
         else: 
             self.__overdraft_limit = float(-100)
         
-        if isinstance(overdraft_rate, int, float):
+        if isinstance(overdraft_rate, float):
             self.__overdraft_rate = float(overdraft_rate)
         else:
-            self.__overdraft_rate = float(0.05)
+            self.__overdraft_rate = 0.05
     
     def __str__(self):
         """
@@ -60,7 +58,7 @@ class ChequingAccount(BankAccount):
         """
         return (f"{super().__str__()}\n"
                 + f"Overdraft Limit ${self.__overdraft_limit:,.2f} "
-                + f"Overdraft Rate: {self.__overdraft_rate * 10:,.2f}% "
+                + f"Overdraft Rate: {self.__overdraft_rate * 100:,.2f}% "
                 + f"Account Type: Chequing")
     
     def get_service_charges(self) -> float:
@@ -70,13 +68,14 @@ class ChequingAccount(BankAccount):
         Returns:
             float:
         """
-        BASE_SERVICE_CHARGE = 0.50
 
-        if self.__balance >= self.__overdraft_limit: 
-            get_service_charges = BASE_SERVICE_CHARGE
+        # BASE_SERVICE_CHARGE = 0.50
+
+        if super().__init__(self.__balance) >= self.__overdraft_limit: 
+            get_service_charges = BankAccount(self.BASE_SERVICE_CHARGE)
         
         if self.__balance < self.__overdraft_limit:
-            get_service_charges = BASE_SERVICE_CHARGE + \
+            get_service_charges = BankAccount(self.BASE_SERVICE_CHARGE) + \
                                   (self.__overdraft_limit - self.__balance) * \
                                   self.__overdraft_rate
             return get_service_charges

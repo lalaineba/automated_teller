@@ -11,8 +11,7 @@ class BankAccount(ABC):
     """
     BankAccount class: Maintains bank account data.
     """
-    def __init__(self, BASE_SERVICE_CHARGE: float,
-                 account_number: int,
+    def __init__(self, account_number: int,
                  client_number: int,
                  balance: float,
                  date_created: date):
@@ -21,13 +20,11 @@ class BankAccount(ABC):
         
         Args:
             account_number (int): An integer value representing the 
-                                  bank account number.
+            bank account number.
             client_number (int): An integer value representing the client 
-                                 number representing the account holder.
+            number representing the account holder.
             balance (float): A float value representing the current balance of
-                             the bank account.
-            BASE_SERVICE_CHARGE (float): A float value representing the base 
-                                        service charge for the transaction.
+            the bank account.
             date_created (date): Represents a date in the calendar.
 
         Raises:
@@ -48,8 +45,9 @@ class BankAccount(ABC):
             self.__balance = float(balance)
         else: 
             self.__balance = 0
-        
+
         BASE_SERVICE_CHARGE = 0.50
+        self.BASE_SERVICE_CHARGE = BASE_SERVICE_CHARGE    
 
         if isinstance(date_created, date):
             self._date_created = date_created
