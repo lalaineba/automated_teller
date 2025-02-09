@@ -64,11 +64,17 @@ class InvestmentAccount(BankAccount):
     
     def get_service_charges(self) -> float:
         """
-        
+        Adds service charges based on the requirements.
+
+        Returns:
+            float:
         """
         if InvestmentAccount(self._date_created) > self.TEN_YEARS_AGO:
-            self.get_service_charge = BankAccount(self.BASE_SERVICE_CHARGE)
+            calculated_service_charge = BankAccount(self.BASE_SERVICE_CHARGE)
+        
         else:
-            self.get_service_charge = BankAccount(self.BASE_SERVICE_CHARGE) \
+            calculated_service_charge = BankAccount(self.BASE_SERVICE_CHARGE) \
                                 + self.__management_fee
+        
+        return calculated_service_charge
         

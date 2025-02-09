@@ -71,11 +71,12 @@ class ChequingAccount(BankAccount):
 
         # BASE_SERVICE_CHARGE = 0.50
 
-        if super().__init__(self.__balance) >= self.__overdraft_limit: 
-            get_service_charges = BankAccount(self.BASE_SERVICE_CHARGE)
+        if self.__balance >= self.__overdraft_limit: 
+            calculated_service_charges = BankAccount(self.BASE_SERVICE_CHARGE)
         
         if self.__balance < self.__overdraft_limit:
-            get_service_charges = BankAccount(self.BASE_SERVICE_CHARGE) + \
+            calculated_service_charges = BankAccount(self.BASE_SERVICE_CHARGE) + \
                                   (self.__overdraft_limit - self.__balance) * \
                                   self.__overdraft_rate
-            return get_service_charges
+        
+        return calculated_service_charges
