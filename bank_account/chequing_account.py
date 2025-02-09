@@ -39,12 +39,12 @@ class ChequingAccount(BankAccount):
         """
         super().__init__(account_number, client_number, balance, date_created)
 
-        if isinstance(overdraft_limit, float):
+        if isinstance(overdraft_limit, (int,float)):
             self.__overdraft_limit = float(overdraft_limit)
         else: 
             self.__overdraft_limit = float(-100)
-        
-        if isinstance(overdraft_rate, float):
+    
+        if isinstance(overdraft_rate, (int, float)):
             self.__overdraft_rate = float(overdraft_rate)
         else:
             self.__overdraft_rate = 0.05

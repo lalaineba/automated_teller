@@ -11,6 +11,9 @@ class SavingsAccount(BankAccount):
     """
     SavingsAccount class: Maintains savings account data.
     """
+
+    SERVICE_CHARGE_PREMIUM = 2.0
+
     def __init__(self, account_number:int, 
                  client_number: int, 
                  balance: float, 
@@ -35,13 +38,10 @@ class SavingsAccount(BankAccount):
         """
         super().__init__(account_number, client_number, balance, date_created)
 
-        SERVICE_CHARGE_PREMIUM = 2.0
-        self.SERVICE_CHARGE_PREMIUM = SERVICE_CHARGE_PREMIUM
-
-        if isinstance(minimum_balance, float):
+        if isinstance(minimum_balance, (int,float)):
             self.__minimum_balance = float(minimum_balance)
         else: 
-            self.__minimum_balance = 50
+            self.__minimum_balance = float(50)
     
     def __str__(self):
         """
@@ -50,10 +50,10 @@ class SavingsAccount(BankAccount):
         Returns:
             str: Savings account formatted as a string.
         """
-        return (f"{super().__str__()}\n"
-                + f"Minimum Balance: {self.__minimum_balance} "
+        return (f"{super().__str__()}"
+                + f"Minimum Balance: ${self.__minimum_balance:,.2f} "
                 + f"Account Type: Savings")
-    
+
     def get_service_charges(self) -> float:
         """
         Adds service charges based on the requirements.
@@ -61,11 +61,11 @@ class SavingsAccount(BankAccount):
         Returns:
             float:
         """
-        if self.__balance >= self.__minimum_balance:
-            service_charge = BankAccount(self.BASE_SERVICE_CHARGE)
+        if self.balance >= self.__minimum_balance:
+            service_charge = self.BASE_SERVICE_CHARGE
         
-        if self.__balance < self.__minimum_balance:
-            service_charge = BankAccount(self.BASE_SERVICE_CHARGE) * \
+        else:
+            service_charge = self.BASE_SERVICE_CHARGE * \
                              self.SERVICE_CHARGE_PREMIUM
 
         return service_charge
