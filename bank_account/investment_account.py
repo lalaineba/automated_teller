@@ -70,11 +70,10 @@ class InvestmentAccount(BankAccount):
             float:
         """
         if self._date_created > self.TEN_YEARS_AGO:
-            calculated_service_charge = self.BASE_SERVICE_CHARGE
+            service_charge = self.BASE_SERVICE_CHARGE
         
         else:
-            calculated_service_charge = self.BASE_SERVICE_CHARGE \
-                                + self.__management_fee
+            service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee
         
-        return calculated_service_charge
+        return service_charge
         
