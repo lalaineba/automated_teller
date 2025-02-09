@@ -56,7 +56,7 @@ class ChequingAccount(BankAccount):
         Returns:
             str: Chequing account formatted as a string.
         """
-        return (f"{super().__str__()}\n"
+        return (f"{super().__str__()}"
                 + f"Overdraft Limit ${self.__overdraft_limit:,.2f} "
                 + f"Overdraft Rate: {self.__overdraft_rate * 100:,.2f}% "
                 + f"Account Type: Chequing")
@@ -66,17 +66,15 @@ class ChequingAccount(BankAccount):
         Adds service charges based on the requirements.
 
         Returns:
-            float:
+            float: The calculated service charge amount.
         """
-
-        # BASE_SERVICE_CHARGE = 0.50
-
-        if self.__balance >= self.__overdraft_limit: 
-            service_charge = BankAccount(self.BASE_SERVICE_CHARGE)
+        # Why does self.balance work but not self.__balance?
+        if self.balance >= self.__overdraft_limit: 
+            service_charge = self.BASE_SERVICE_CHARGE
         
-        if self.__balance < self.__overdraft_limit:
-            service_charge = BankAccount(self.BASE_SERVICE_CHARGE) + \
-                            (self.__overdraft_limit - self.__balance) * \
+        else:
+            service_charge = self.BASE_SERVICE_CHARGE + \
+                            (self.__overdraft_limit - self.balance) * \
                             self.__overdraft_rate
         
         return service_charge
