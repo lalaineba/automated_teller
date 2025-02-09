@@ -12,10 +12,11 @@ from datetime import date
 from bank_account.bank_account import BankAccount
 from bank_account.chequing_account import ChequingAccount
 
-class TestBankAccount(unittest.TestCase):
+class TestChequingAccount(unittest.TestCase):
     # setUp for test cases with repetitive preconditions.
     def setUp(self):
-        self.chequing_account = ChequingAccount(1, 2, 500, date(2025, 2, 7), 100.00, 0.05)
+        self.chequing_account = ChequingAccount(1, 2, 500, date(2025, 2, 7), 
+                                                100.00, 0.05)
     
     def test_init_valid_arguments_attributes_set(self):
         # Arrange and Act
