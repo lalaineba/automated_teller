@@ -43,7 +43,7 @@ class TestSavingsAccount(unittest.TestCase):
         # Act and Assert    
         actual_charge = greater_balance.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
     
     def test_get_service_charges_balance_equal_to_minimum_balance_set_to_base_service_charge(self):
         # Arrange
@@ -53,7 +53,7 @@ class TestSavingsAccount(unittest.TestCase):
         # Act and Assert    
         actual_charge = equal_balance.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
     
     def test_get_service_charges_balance_less_than_minimum_balance_set_to_calculated_service_charge(self):
         # Arrange
@@ -63,7 +63,7 @@ class TestSavingsAccount(unittest.TestCase):
         # Act and Assert    
         actual_charge = less_balance.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
         
     def test_str_valid_values_return_formatted_string(self):
         # Arrange

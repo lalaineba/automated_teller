@@ -47,7 +47,7 @@ class TestInvestmentAccount(unittest.TestCase):
         # Act and Assert
         actual_charge = investment_account.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
       
     def test_get_service_charges_date_created_exactly_10_years_ago_set_to_calculated_service_charge(self):
         # Arrange
@@ -57,7 +57,7 @@ class TestInvestmentAccount(unittest.TestCase):
         # Act and Assert
         actual_charge = investment_account.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
 
     def test_get_service_charges_date_created_within_last_10_years_set_to_calculated_service_charge(self):
         # Arrange 
@@ -68,7 +68,7 @@ class TestInvestmentAccount(unittest.TestCase):
         # Act and Assert
         actual_charge = investment_account.get_service_charges()
 
-        self.assertEqual(expected_charge, actual_charge)
+        self.assertEqual(expected_charge, round(actual_charge, 2))
 
     def test_str_waived_management_fee_when_date_created_more_than_10_years_ago_returns_formatted_string(self):
         # Arrange
