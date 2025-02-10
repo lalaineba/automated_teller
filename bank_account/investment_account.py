@@ -50,14 +50,16 @@ class InvestmentAccount(BankAccount):
         Returns:
             str: Investment account formatted as a string.
         """
-        # Waived management_fee if the InvestmentAccount is created more than 10 years ago
+        # Waived management_fee if the InvestmentAccount is created 
+        # more than 10 years ago
         if self._date_created < InvestmentAccount.TEN_YEARS_AGO:
             return (f"{super().__str__()}"
                     + f"Date Created: {self._date_created} " 
                     + "Management Fee: Waived "
                     + "Account Type: Investment")
         
-        # Displays management_fee if the InvestmentAccount is created within last 10 years
+        # Displays management_fee if the InvestmentAccount is created 
+        # within last 10 years
         else:
             return (f"{super().__str__()}"
                     + f"Date Created: {self._date_created} " 

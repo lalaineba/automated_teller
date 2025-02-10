@@ -5,7 +5,7 @@ __author__ = "Lalaine Balmediano"
 __version__ = "1.0.0"
 
 from bank_account.bank_account import BankAccount
-from datetime import date, timedelta
+from datetime import date
 
 class SavingsAccount(BankAccount):
     """

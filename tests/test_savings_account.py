@@ -14,7 +14,8 @@ from bank_account.savings_account import SavingsAccount
 
 class TestSavingsAccount(unittest.TestCase):
     def setUp(self):
-        self.savings_account = SavingsAccount(1, 2, 500, date(2025, 2, 7), 100.00)
+        self.savings_account = SavingsAccount(1, 2, 500, 
+                                              date(2025, 2, 7), 100.00)
 
     def test_init_attributes_set_to_parameter_values(self):
         # Arrange
@@ -26,14 +27,16 @@ class TestSavingsAccount(unittest.TestCase):
 
         # verify protected attribute
         self.assertEqual(date(2025, 2, 7), savings_account._date_created)
-        self.assertEqual(100.00, savings_account._SavingsAccount__minimum_balance)
+        self.assertEqual(100.00, 
+                         savings_account._SavingsAccount__minimum_balance)
 
     def test_init_invalid_minimum_balance_set_minimum_balance_to_default(self):
         # Arrange
         savings_account = SavingsAccount(1, 2, 500, date(2025, 2, 7), "one")
 
         # Act and Assert
-        self.assertEqual(50.00, savings_account._SavingsAccount__minimum_balance)
+        self.assertEqual(50.00, 
+                         savings_account._SavingsAccount__minimum_balance)
 
     def test_get_service_charges_balance_greater_than_minimum_balance_set_to_base_service_charge(self):
         # Arrange

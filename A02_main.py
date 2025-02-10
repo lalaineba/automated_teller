@@ -20,24 +20,27 @@ chequing_account = ChequingAccount(1, 2, 50, date(2025, 2, 7), 100, 0.05)
 # 3b. Print the service charges amount if calculated based on the 
 # current state of the ChequingAccount created in step 2.
 print(chequing_account)
-print(chequing_account.get_service_charges())
+print(f"Service charges: {chequing_account.get_service_charges()}")
 
 # 4a. Use ChequingAccount instance created in step 2 to deposit 
 # enough money into the chequing account to avoid overdraft fees.
 # 4b. Print the ChequingAccount
 # 4c. Print the service charges amount if calculated based on the 
 # current state of the ChequingAccount created in step 2.
-
+chequing_account.deposit(100)
+print(chequing_account)
+print(f"Service charges: {chequing_account.get_service_charges()}")
 
 print("===================================================")
 # 5. Create an instance of a SavingsAccount with values of your 
 # choice including a balance which is above the minimum balance.
-
+savings_account = SavingsAccount(1, 2, 500, date(2025, 2, 7), 100.00)
 
 # 6. Print the SavingsAccount created in step 5.
 # 6b. Print the service charges amount if calculated based on the 
 # current state of the SavingsAccount created in step 5.
-
+print(savings_account)
+print(f"Service charges: {savings_account.get_service_charges()}")
 
 # 7a. Use this SavingsAccount instance created in step 5 to withdraw 
 # enough money from the savings account to cause the balance to fall 
@@ -45,27 +48,30 @@ print("===================================================")
 # 7b. Print the SavingsAccount.
 # 7c. Print the service charges amount if calculated based on the 
 # current state of the SavingsAccount created in step 5.
-
-
+savings_account.withdraw(450)
+print(savings_account)
+print(f"Service charges: {savings_account.get_service_charges()}")
 
 print("===================================================")
 # 8. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created within the last 10 years.
-
+investment_account = InvestmentAccount(1, 2, 500, date(2020, 1, 1), 2.00)
 
 # 9a. Print the InvestmentAccount created in step 8.
 # 9b. Print the service charges amount if calculated based on the 
 # current state of the InvestmentAccount created in step 8.
-
+print(investment_account)
+print(f"Service charges: {investment_account.get_service_charges()}")
 
 # 10. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created prior to 10 years ago.
-
+investment_account = InvestmentAccount(1, 2, 500, date(2010, 1, 1), 2.00)
 
 # 11a. Print the InvestmentAccount created in step 10.
 # 11b. Print the service charges amount if calculated based on the 
 # current state of the InvestmentAccount created in step 10.
-
+print(investment_account)
+print(f"Service charges: {investment_account.get_service_charges()}")
 
 print("===================================================")
 
@@ -73,6 +79,8 @@ print("===================================================")
 # by using the withdraw method of the superclass and withdrawing 
 # the service charges determined by each instance invoking the 
 # polymorphic get_service_charges method.
+update_balances = []
+BankAccount.withdraw(get_service_charges())
 
 
 
