@@ -58,7 +58,7 @@ class ChequingAccount(BankAccount):
         """
         return (f"{super().__str__()}"
                 + f"Overdraft Limit ${self.__overdraft_limit:,.2f} "
-                + f"Overdraft Rate: {self.__overdraft_rate * 100:,.2f}% "
+                + f"Overdraft Rate: {self.__overdraft_rate:.2%} "
                 + f"Account Type: Chequing")
     
     def get_service_charges(self) -> float:
@@ -68,7 +68,6 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge amount.
         """
-        # Why does self.balance work but not self.__balance?
         if self.balance >= self.__overdraft_limit: 
             service_charge = self.BASE_SERVICE_CHARGE
         

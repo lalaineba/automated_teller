@@ -13,8 +13,11 @@ from datetime import date
 
 # 2. Create an instance of a ChequingAccount with values of your 
 # choice including a balance which is below the overdraft limit.
+try:
+    chequing_account = ChequingAccount(1, 2, 50, date(2025, 2, 7), 100, 0.05)
 
-chequing_account = ChequingAccount(1, 2, 50, date(2025, 2, 7), 100, 0.05)
+except ValueError as e:
+    print(e)
 
 # 3. Print the ChequingAccount created in step 2.
 # 3b. Print the service charges amount if calculated based on the 
@@ -27,14 +30,23 @@ print(f"Service charges: {chequing_account.get_service_charges()}")
 # 4b. Print the ChequingAccount
 # 4c. Print the service charges amount if calculated based on the 
 # current state of the ChequingAccount created in step 2.
-chequing_account.deposit(100)
+try:
+    chequing_account.deposit(100)
+
+except ValueError as e:
+    print(e)
+
 print(chequing_account)
 print(f"Service charges: {chequing_account.get_service_charges()}")
 
 print("===================================================")
 # 5. Create an instance of a SavingsAccount with values of your 
 # choice including a balance which is above the minimum balance.
-savings_account = SavingsAccount(1, 2, 500, date(2025, 2, 7), 100.00)
+try:
+    savings_account = SavingsAccount(1, 2, 500, date(2025, 2, 7), 100.00)
+
+except ValueError as e:
+    print(e)
 
 # 6. Print the SavingsAccount created in step 5.
 # 6b. Print the service charges amount if calculated based on the 
@@ -48,7 +60,12 @@ print(f"Service charges: {savings_account.get_service_charges()}")
 # 7b. Print the SavingsAccount.
 # 7c. Print the service charges amount if calculated based on the 
 # current state of the SavingsAccount created in step 5.
-savings_account.withdraw(450)
+try:
+    savings_account.withdraw(450)
+
+except ValueError as e:
+    print(e)
+
 print(savings_account)
 print(f"Service charges: {savings_account.get_service_charges()}")
 
@@ -79,10 +96,12 @@ print("===================================================")
 # by using the withdraw method of the superclass and withdrawing 
 # the service charges determined by each instance invoking the 
 # polymorphic get_service_charges method.
-update_balances = []
-BankAccount.withdraw(get_service_charges())
 
-
+chequing_account.withdraw(chequing_account.get_service_charges())
+savings_account.withdraw(savings_account.get_service_charges())
+investment_account.withdraw(investment_account.get_service_charges())
 
 # 13. Print each of the bank account objects created in steps 2, 5, 8 and 10.
-
+print(chequing_account)
+print(savings_account)
+print(investment_account)
