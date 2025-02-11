@@ -49,14 +49,17 @@ class TestChequingAccount(unittest.TestCase):
         self.assertEqual(0.05, 
                          chequing_account._ChequingAccount__overdraft_rate)
     
+# AssertionError:
     def test_init_invalid_date_type_set_date_to_date_today(self):
         # Arrange
         chequing_account = ChequingAccount(1, 2, 500, "N/A", 100.00, 0.05)
 
         # Act and Assert
-        self.assertEqual(date(2025, 2, 9), chequing_account._date_created)
+        # self.assertEqual(date(2025, 2, 9), chequing_account._date_created)
+        self.assertEqual(date.today(), chequing_account._date_created)
 
-    def test_get_service_charges_balance_greater_than_overdraft_limit_set_base_service_charge_value(self):
+
+    def test_get_service_charges_balance_greater_than_overdraft_limit_set_base_service_charge(self):
         # Arrange
         expected_value = 0.50
 
@@ -66,7 +69,7 @@ class TestChequingAccount(unittest.TestCase):
         # Assert
         self.assertEqual(expected_value, round(actual_service_charge, 2))
     
-    def test_get_service_charges_balance_less_than_overdraft_limit_set_service_charge_calculation(self):
+    def test_get_service_charges_balance_less_than_overdraft_limit_set_calculated_service_charge(self):
         # Arrange
         chequing_account = ChequingAccount(1, 2, 50, 
                                            date(2025, 2, 7), 100.00, 0.05)
@@ -77,7 +80,7 @@ class TestChequingAccount(unittest.TestCase):
 
         self.assertEqual(expected_value, round(actual_service_charge, 2))
 
-    def test_get_service_charges_balance_equal_to_than_overdraft_limit_set_base_service_charge_value(self):
+    def test_get_service_charges_balance_equal_to_than_overdraft_limit_set_base_service_charge(self):
         # Arrange
         chequing_account = ChequingAccount(1, 2, 100, 
                                            date(2025, 2, 7), 100.00, 0.05)
