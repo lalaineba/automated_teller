@@ -8,7 +8,7 @@ __author__ = "Lalaine Balmediano"
 __version__ = "1.0.0"
 
 import unittest
-from datetime import date, timedelta
+from datetime import date
 from bank_account.bank_account import BankAccount
 from bank_account.savings_account import SavingsAccount
 
@@ -40,7 +40,7 @@ class TestSavingsAccount(unittest.TestCase):
 
     def test_get_service_charges_balance_greater_than_minimum_balance_set_to_base_service_charge(self):
         # Arrange
-        greater_balance = SavingsAccount(1 , 2, 500, date(2025, 2, 7), 100)
+        greater_balance = SavingsAccount(1, 2, 500, date(2025, 2, 7), 100)
         expected_charge = 0.50
 
         # Act and Assert    
@@ -50,7 +50,7 @@ class TestSavingsAccount(unittest.TestCase):
     
     def test_get_service_charges_balance_equal_to_minimum_balance_set_to_base_service_charge(self):
         # Arrange
-        equal_balance = SavingsAccount(1 , 2, 100, date(2025, 2, 7), 100)
+        equal_balance = SavingsAccount(1, 2, 100, date(2025, 2, 7), 100)
         expected_charge = 0.50
 
         # Act and Assert    
@@ -60,7 +60,7 @@ class TestSavingsAccount(unittest.TestCase):
     
     def test_get_service_charges_balance_less_than_minimum_balance_set_to_calculated_service_charge(self):
         # Arrange
-        less_balance = SavingsAccount(1 , 2, 10, date(2025, 2, 7), 100)
+        less_balance = SavingsAccount(1, 2, 10, date(2025, 2, 7), 100)
         expected_charge = 1.0
 
         # Act and Assert    
@@ -72,6 +72,7 @@ class TestSavingsAccount(unittest.TestCase):
         # Arrange
         expected = ("Account Number: 1 Balance: $500.00\n"
                     + "Minimum Balance: $100.00 Account Type: Savings")
+        
         # Act and Assert
         actual = str(self.savings_account)
 

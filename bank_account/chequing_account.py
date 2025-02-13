@@ -57,13 +57,17 @@ class ChequingAccount(BankAccount):
             str: Chequing account formatted as a string.
         """
         return (f"{super().__str__()}"
-                + f"Overdraft Limit ${self.__overdraft_limit:,.2f} "
+                + f"Overdraft Limit: ${self.__overdraft_limit:,.2f} "
                 + f"Overdraft Rate: {self.__overdraft_rate:.2%} "
                 + f"Account Type: Chequing")
     
     def get_service_charges(self) -> float:
         """
         Adds service charges based on the requirements.
+        If the ChequingAccount balance is greater than or equal to the 
+        overdraft limit, then the service charge is set to the 
+        BASE_SERVICE_CHARGE value.
+        Else, the service charge is calculated by a formula.
 
         Returns:
             float: The calculated service charge amount.

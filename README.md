@@ -27,3 +27,10 @@ assignment will be limited to verifying the expected polymorphic behaviour.
 Encapsulation was achieved in the BankAccount class by grouping the attributes 
 and methods within a single class. By doing encapsulation, the private 
 attributes will not be not accessible outside of class.
+
+## Polymorphism
+Polymorphism was achieved in the BankAccount subclasses by making the 
+BankAccount (superclass) abstract and having get_service_charges() an abstract 
+method. This new abstract method must be implemented within each of the 
+subclasses. The calculations for get_service_charges() are different for each 
+account type, making the get_service_charges() a polymorphic method.

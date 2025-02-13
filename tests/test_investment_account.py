@@ -15,14 +15,17 @@ from bank_account.investment_account import InvestmentAccount
 class TestInvestmentAccount(unittest.TestCase):
     # setUp for test cases with repetitive preconditions.
     def setUp(self):
-        self.investment_account = InvestmentAccount(1, 2, 500, date(2025, 2, 7), 2.00)
-        # To make sure the date is always more than 10 years ago today when testing
-        self.old_date = InvestmentAccount.TEN_YEARS_AGO - timedelta(days=1) # subtracts 1 day 
+        self.investment_account = InvestmentAccount(1, 2, 500, 
+                                                    date(2025, 2, 7), 2.00)
+        # To make sure the date is always more than 
+        # 10 years ago today when testing
+        self.old_date = InvestmentAccount.TEN_YEARS_AGO - timedelta(days=1)
         # To make sure the date is always within the last 10 years when testing
-        self.valid_date = InvestmentAccount.TEN_YEARS_AGO + timedelta(days=1) # adds 1 day
+        self.recent_date = InvestmentAccount.TEN_YEARS_AGO + timedelta(days=1)
 
     def test_init_attributes_set_to_parameter_values(self):
-        investment_account = InvestmentAccount(1, 2, 500, date(2025, 2, 7), 2.00)
+        investment_account = InvestmentAccount(1, 2, 500, 
+                                               date(2025, 2, 7), 2.00)
         # verify private attributes housed in BankAccount
         self.assertEqual(1, investment_account._BankAccount__account_number)
         self.assertEqual(2, investment_account._BankAccount__client_number)
@@ -30,14 +33,17 @@ class TestInvestmentAccount(unittest.TestCase):
 
         # verify protected attribute
         self.assertEqual(date(2025, 2, 7), investment_account._date_created)
-        self.assertEqual(2.00, investment_account._InvestmentAccount__management_fee)
+        self.assertEqual(2.00, 
+                         investment_account._InvestmentAccount__management_fee)
     
     def test_init_invalid_management_fee_set_management_fee_to_default(self):
         # Arrange
-        investment_account = InvestmentAccount(1, 2, 500, date(2025, 2, 7), "one")
+        investment_account = InvestmentAccount(1, 2, 500, 
+                                               date(2025, 2, 7), "one")
 
         # Act and Assert
-        self.assertEqual(2.55, investment_account._InvestmentAccount__management_fee)
+        self.assertEqual(2.55, 
+                         investment_account._InvestmentAccount__management_fee)
     
     def test_get_service_charges_date_created_more_than_10_years_ago_set_to_base_service_charge(self):
         # Arrange
@@ -51,7 +57,9 @@ class TestInvestmentAccount(unittest.TestCase):
       
     def test_get_service_charges_date_created_exactly_10_years_ago_set_to_calculated_service_charge(self):
         # Arrange
-        investment_account = InvestmentAccount(1, 2, 500, InvestmentAccount.TEN_YEARS_AGO, 2.00)
+        investment_account = InvestmentAccount(1, 2, 500, 
+                                               InvestmentAccount.TEN_YEARS_AGO, 
+                                               2.00)
         expected_charge = 2.50
 
         # Act and Assert
@@ -61,9 +69,9 @@ class TestInvestmentAccount(unittest.TestCase):
 
     def test_get_service_charges_date_created_within_last_10_years_set_to_calculated_service_charge(self):
         # Arrange 
-        investment_account = InvestmentAccount(1, 2, 500, self.valid_date, 2.00)
+        investment_account = InvestmentAccount(1, 2, 500, 
+                                               self.recent_date, 2.00)
         expected_charge = 2.50
-
 
         # Act and Assert
         actual_charge = investment_account.get_service_charges()
@@ -84,9 +92,10 @@ class TestInvestmentAccount(unittest.TestCase):
 
     def test_str_management_fee_displayed_when_date_created_within_last_10_years_returns_formatted_string(self):
         # Arrange
-        investment_account = InvestmentAccount(1, 2, 500, self.valid_date, 2.00)
+        investment_account = InvestmentAccount(1, 2, 500, 
+                                               self.recent_date, 2.00)
         expected = ("Account Number: 1 Balance: $500.00\n"
-                    + f"Date Created: {self.valid_date} "
+                    + f"Date Created: {self.recent_date} "
                     + f"Management Fee: $2.00 Account Type: Investment")
         
          # Act and Assert

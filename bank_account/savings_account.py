@@ -11,7 +11,7 @@ class SavingsAccount(BankAccount):
     """
     SavingsAccount class: Maintains savings account data.
     """
-
+    # Class constant
     SERVICE_CHARGE_PREMIUM = 2.0
 
     def __init__(self, account_number:int, 
@@ -57,9 +57,13 @@ class SavingsAccount(BankAccount):
     def get_service_charges(self) -> float:
         """
         Adds service charges based on the requirements.
+        If the SavingsAccount balance is greater than or equal to the minimum
+        balance, the service charge is set to the BASE_SERVICE_CHARGE value.
+        Else, the service charge is calculated through
+        BASE_SERVICE_CHARGE * SERVICE_CHARGE_PREMIUM.
 
         Returns:
-            float:
+            float: The calculated service charge amount.
         """
         if self.balance >= self.__minimum_balance:
             service_charge = self.BASE_SERVICE_CHARGE

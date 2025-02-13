@@ -11,6 +11,9 @@ __credits__ = "Lalaine Balmediano"
 from bank_account import *
 from datetime import date
 
+# Custom string formatting for the calculated service charges.
+charges = "Calculated Service Charges = $"
+
 # 2. Create an instance of a ChequingAccount with values of your 
 # choice including a balance which is below the overdraft limit.
 try:
@@ -23,7 +26,7 @@ except ValueError as e:
 # 3b. Print the service charges amount if calculated based on the 
 # current state of the ChequingAccount created in step 2.
 print(chequing_account)
-print(f"Service charges: {chequing_account.get_service_charges()}")
+print(f"{charges}{chequing_account.get_service_charges():,.2f}")
 
 # 4a. Use ChequingAccount instance created in step 2 to deposit 
 # enough money into the chequing account to avoid overdraft fees.
@@ -37,7 +40,7 @@ except ValueError as e:
     print(e)
 
 print(chequing_account)
-print(f"Service charges: {chequing_account.get_service_charges()}")
+print(f"{charges}{chequing_account.get_service_charges():,.2f}")
 
 print("===================================================")
 # 5. Create an instance of a SavingsAccount with values of your 
@@ -52,7 +55,7 @@ except ValueError as e:
 # 6b. Print the service charges amount if calculated based on the 
 # current state of the SavingsAccount created in step 5.
 print(savings_account)
-print(f"Service charges: {savings_account.get_service_charges()}")
+print(f"{charges}{savings_account.get_service_charges():,.2f}")
 
 # 7a. Use this SavingsAccount instance created in step 5 to withdraw 
 # enough money from the savings account to cause the balance to fall 
@@ -67,28 +70,36 @@ except ValueError as e:
     print(e)
 
 print(savings_account)
-print(f"Service charges: {savings_account.get_service_charges()}")
+print(f"{charges}{savings_account.get_service_charges():,.2f}")
 
 print("===================================================")
 # 8. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created within the last 10 years.
-investment_account = InvestmentAccount(1, 2, 500, date(2020, 1, 1), 2.00)
+try:
+    investment_account = InvestmentAccount(1, 2, 500, date(2020, 1, 1), 2.00)
+
+except ValueError as e:
+    print(e)
 
 # 9a. Print the InvestmentAccount created in step 8.
 # 9b. Print the service charges amount if calculated based on the 
 # current state of the InvestmentAccount created in step 8.
 print(investment_account)
-print(f"Service charges: {investment_account.get_service_charges()}")
+print(f"{charges}{investment_account.get_service_charges():,.2f}")
 
 # 10. Create an instance of an InvestmentAccount with values of your 
 # choice including a date created prior to 10 years ago.
-investment_account = InvestmentAccount(1, 2, 500, date(2010, 1, 1), 2.00)
+try:
+    investment_account = InvestmentAccount(1, 2, 500, date(2010, 1, 1), 2.00)
+
+except ValueError as e:
+    print(e)
 
 # 11a. Print the InvestmentAccount created in step 10.
 # 11b. Print the service charges amount if calculated based on the 
 # current state of the InvestmentAccount created in step 10.
 print(investment_account)
-print(f"Service charges: {investment_account.get_service_charges()}")
+print(f"{charges}{investment_account.get_service_charges():,.2f}")
 
 print("===================================================")
 
@@ -96,10 +107,23 @@ print("===================================================")
 # by using the withdraw method of the superclass and withdrawing 
 # the service charges determined by each instance invoking the 
 # polymorphic get_service_charges method.
+try: 
+    chequing_account.withdraw(chequing_account.get_service_charges())
 
-chequing_account.withdraw(chequing_account.get_service_charges())
-savings_account.withdraw(savings_account.get_service_charges())
-investment_account.withdraw(investment_account.get_service_charges())
+except ValueError as e:
+    print(e)
+
+try:
+    savings_account.withdraw(savings_account.get_service_charges())
+
+except ValueError as e:
+    print(e)
+
+try:
+    investment_account.withdraw(investment_account.get_service_charges())
+
+except ValueError as e:
+    print(e)
 
 # 13. Print each of the bank account objects created in steps 2, 5, 8 and 10.
 print(chequing_account)

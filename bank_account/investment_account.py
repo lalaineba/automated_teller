@@ -11,7 +11,7 @@ class InvestmentAccount(BankAccount):
     """
     InvestmentAccount class: Maintains investment account data.
     """
-
+    # Class constant
     TEN_YEARS_AGO = date.today() - timedelta(days = 10 * 365.35)
 
     def __init__(self, account_number: int,
@@ -50,32 +50,26 @@ class InvestmentAccount(BankAccount):
         Returns:
             str: Investment account formatted as a string.
         """
-        # Waived management_fee if the InvestmentAccount is created 
-        # more than 10 years ago
         if self._date_created < InvestmentAccount.TEN_YEARS_AGO:
-            return (f"{super().__str__()}"
-                    + f"Date Created: {self._date_created} " 
-                    + "Management Fee: Waived "
-                    + "Account Type: Investment")
-        
-        # Displays management_fee if the InvestmentAccount is created 
-        # within last 10 years
-        else:
-            return (f"{super().__str__()}"
-                    + f"Date Created: {self._date_created} " 
-                    + f"Management Fee: ${self.__management_fee:,.2f} "
-                    + "Account Type: Investment")
+            fee = "Waived"
+        else: 
+            fee = f"${self.__management_fee:,.2f}"
+            
+        return (f"{super().__str__()}"
+                + f"Date Created: {self._date_created} " 
+                + f"Management Fee: {fee} "
+                + "Account Type: Investment")
 
     def get_service_charges(self) -> float:
         """
         Adds service charges based on the requirements.
         If the InvestmentAccount is created more than 10 years ago, 
         the service charge is equal to the BASE_SERVICE_CHARGE. 
-        Else, set the service charge equal to the 
+        Else, the service charge is set equal to the 
         BASE_SERVICE_CHARGE + management fee.
 
         Returns:
-            float:
+            float: The calculated service charge amount.
         """
         if self._date_created < InvestmentAccount.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
@@ -84,4 +78,3 @@ class InvestmentAccount(BankAccount):
             service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee
         
         return service_charge
-        
