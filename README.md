@@ -23,6 +23,14 @@ subclass. Polymorphism will be realized by having each subclass provide their
 own unique implementation to a superclass method. Unit testing in this 
 assignment will be limited to verifying the expected polymorphic behaviour.
 
+Assignment 3: Design Patterns
+In this assignment the Strategy Pattern will be applied to simplify and add 
+scalability to the service charge functionality. In addition, the Observer 
+Pattern will be introduced. Using the Observer Pattern a client will be 
+notified whenever a large transaction takes place and/or whenever an account 
+balance drops below a minimum value.
+
+
 ## Encapsulation
 Encapsulation was achieved in the BankAccount class by grouping the attributes 
 and methods within a single class. By doing encapsulation, the private 
