@@ -2,18 +2,16 @@
 Description: A class to manage savings account objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from bank_account.bank_account import BankAccount
 from datetime import date
+from patterns.strategy import MinimumBalanceStrategy
 
 class SavingsAccount(BankAccount):
     """
     SavingsAccount class: Maintains savings account data.
     """
-    # Class constant
-    SERVICE_CHARGE_PREMIUM = 2.0
-
     def __init__(self, account_number:int, 
                  client_number: int, 
                  balance: float, 
@@ -42,6 +40,8 @@ class SavingsAccount(BankAccount):
             self.__minimum_balance = float(minimum_balance)
         else: 
             self.__minimum_balance = float(50)
+
+        self.__strategy = MinimumBalanceStrategy(minimum_balance)
     
     def __str__(self):
         """
@@ -65,6 +65,7 @@ class SavingsAccount(BankAccount):
         Returns:
             float: The calculated service charge amount.
         """
+        """
         if self.balance >= self.__minimum_balance:
             service_charge = self.BASE_SERVICE_CHARGE
         
@@ -73,4 +74,6 @@ class SavingsAccount(BankAccount):
                              self.SERVICE_CHARGE_PREMIUM
 
         return service_charge
+        """
+        return MinimumBalanceStrategy.calculate_service_charges(self)
 

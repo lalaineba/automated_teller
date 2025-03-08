@@ -15,7 +15,6 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
     """
     # Class constant
     TEN_YEARS_AGO = date.today() - timedelta(days = 10 * 365.35)
-    # TEN_YEARS_AGO = InvestmentAccount.TEN_YEARS_AGO
 
     def __init__(self, date_created: date, management_fee: float):
         """

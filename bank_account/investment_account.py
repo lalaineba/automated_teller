@@ -44,7 +44,7 @@ class InvestmentAccount(BankAccount):
         else:
             self.__management_fee = 2.55
         
-        self.__strategy = ManagementFeeStrategy()
+        self.__strategy = ManagementFeeStrategy(date_created, management_fee)
 
     def __str__(self):
         """

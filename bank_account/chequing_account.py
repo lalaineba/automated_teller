@@ -50,7 +50,7 @@ class ChequingAccount(BankAccount):
         else:
             self.__overdraft_rate = 0.05
         
-        self.__strategy = OverdraftStrategy()
+        self.__strategy = OverdraftStrategy(overdraft_limit, overdraft_rate)
     
     def __str__(self):
         """
