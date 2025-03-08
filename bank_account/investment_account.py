@@ -2,10 +2,11 @@
 Description: A class to manage investment account objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from bank_account.bank_account import BankAccount
 from datetime import date, timedelta
+from patterns.strategy import ManagementFeeStrategy
 
 class InvestmentAccount(BankAccount):
     """
@@ -42,6 +43,8 @@ class InvestmentAccount(BankAccount):
             self.__management_fee = float(management_fee)
         else:
             self.__management_fee = 2.55
+        
+        self.__strategy = ManagementFeeStrategy()
 
     def __str__(self):
         """
@@ -71,6 +74,7 @@ class InvestmentAccount(BankAccount):
         Returns:
             float: The calculated service charge amount.
         """
+        """
         if self._date_created < InvestmentAccount.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
         
@@ -78,3 +82,5 @@ class InvestmentAccount(BankAccount):
             service_charge = self.BASE_SERVICE_CHARGE + self.__management_fee
         
         return service_charge
+        """
+        return ManagementFeeStrategy.calculate_service_charges(self)
