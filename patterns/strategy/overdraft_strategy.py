@@ -15,6 +15,7 @@ class OverdraftStrategy(ServiceChargeStrategy):
     """
     def __init__(self, overdraft_limit: float, overdraft_rate: float):
         """
+        Initializes the class attributes with the argument values.
         
         Args:
 
