@@ -2,7 +2,7 @@
 Description: A class to manage bank account objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 from abc import ABC, abstractmethod
 from datetime import date
@@ -10,10 +10,7 @@ from datetime import date
 class BankAccount(ABC):
     """
     BankAccount class: Maintains bank account data.
-    """
-    # Class constant
-    BASE_SERVICE_CHARGE = 0.50
-         
+    """    
     def __init__(self, account_number: int,
                  client_number: int,
                  balance: float,

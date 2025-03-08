@@ -2,10 +2,11 @@
 Description: A class to manage chequing account objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from bank_account.bank_account import BankAccount
 from datetime import date
+from patterns.strategy import OverdraftStrategy
 
 class ChequingAccount(BankAccount):
     """
@@ -48,6 +49,8 @@ class ChequingAccount(BankAccount):
             self.__overdraft_rate = float(overdraft_rate)
         else:
             self.__overdraft_rate = 0.05
+        
+        self.__strategy = OverdraftStrategy()
     
     def __str__(self):
         """
@@ -72,6 +75,7 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The calculated service charge amount.
         """
+        """
         if self.balance >= self.__overdraft_limit: 
             service_charge = self.BASE_SERVICE_CHARGE
         
@@ -81,3 +85,6 @@ class ChequingAccount(BankAccount):
                             self.__overdraft_rate
         
         return service_charge
+        """
+        
+        return OverdraftStrategy.calculate_service_charges(self) 
