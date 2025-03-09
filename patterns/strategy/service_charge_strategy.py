@@ -9,7 +9,8 @@ from bank_account.bank_account import BankAccount
 
 class ServiceChargeStrategy(ABC):
     """
-    An abstract class employing strategy for calculating service charges.
+    ServiceChargeStrategy class: defines the interface for all concrete 
+    strategies that need to be implemented for service charges.
     """
     # Class constant
     BASE_SERVICE_CHARGE = 0.50
@@ -17,7 +18,8 @@ class ServiceChargeStrategy(ABC):
     @abstractmethod
     def calculate_service_charges(self, account: BankAccount) -> float:
         """
-        Abstract method to be implemented in strategy subclasses.
+        Abstract method to be implemented in subclasses of 
+        ServiceChargeStrategy based on the specific strategy being employed.
 
         Args:
             account (BankAccount): The account to which the service charges is
