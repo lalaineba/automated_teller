@@ -6,7 +6,7 @@ __version__ = "1.0.0"
 
 from patterns.strategy.service_charge_strategy import ServiceChargeStrategy
 from datetime import date, timedelta
-from bank_account.investment_account import InvestmentAccount
+# from bank_account.investment_account import InvestmentAccount
 from bank_account.bank_account import BankAccount
 
 class ManagementFeeStrategy(ServiceChargeStrategy):
@@ -25,11 +25,14 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
         Returns:
 
         """
-
+        """ 
         self.__date_created = BankAccount.self._date_created
 
         self.__management_fee = InvestmentAccount.self.__management_fee
-        # super().__init__()
+        """
+        self.__date_created = date_created
+
+        self.__management_fee = management_fee
     
     def calculate_service_charges(self, account: BankAccount) -> float:
         """

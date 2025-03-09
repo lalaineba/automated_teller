@@ -87,4 +87,4 @@ class ChequingAccount(BankAccount):
         return service_charge
         """
         
-        return OverdraftStrategy.calculate_service_charges(self) 
+        return OverdraftStrategy.calculate_service_charges(account)

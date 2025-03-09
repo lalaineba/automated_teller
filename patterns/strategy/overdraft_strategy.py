@@ -5,7 +5,7 @@ __author__ = "Lalaine Balmediano"
 __version__ = "1.0.0"
 
 from bank_account.bank_account import BankAccount
-from bank_account.chequing_account import ChequingAccount
+# from bank_account.chequing_account import ChequingAccount
 from patterns.strategy.service_charge_strategy import ServiceChargeStrategy
 
 class OverdraftStrategy(ServiceChargeStrategy):
@@ -22,9 +22,13 @@ class OverdraftStrategy(ServiceChargeStrategy):
         Returns:
 
         """
-        self.__overdraft_limit = ChequingAccount.self.__overdraft_limit
+        #self.__overdraft_limit = ChequingAccount.self.__overdraft_limit
 
-        self.__overdraft_rate = ChequingAccount.self.__overdraft_rate
+        #self.__overdraft_rate = ChequingAccount.self.__overdraft_rate
+
+        self.__overdraft_limit = overdraft_limit
+
+        self.__overdraft_rate = overdraft_rate
 
     def calculate_service_charges(self, account: BankAccount) -> float:
         """
@@ -39,5 +43,3 @@ class OverdraftStrategy(ServiceChargeStrategy):
                             self.__overdraft_rate
         
         return service_charge
-    
-# account.balance
