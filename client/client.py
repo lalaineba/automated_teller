@@ -114,6 +114,7 @@ class Client:
         Args:
             message (str): The formatted string of the simulated email message.
         """
+        #Observer.update()
         subject = f"ALERT: Unusual Activity: {datetime}"
         message = f"Notification for {self.__client_number}: \
                     {self.__first_name} {self.__last_name}: {message}"

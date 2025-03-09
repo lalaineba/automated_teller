@@ -6,11 +6,16 @@ __version__ = "3.0.0"
 
 from abc import ABC, abstractmethod
 from datetime import date
+from patterns.observer import Observer, Subject
 
-class BankAccount(ABC):
+class BankAccount(Subject, ABC):
     """
     BankAccount class: Maintains bank account data.
-    """    
+    """ 
+    #Class constants
+    LARGE_TRANSACTION_THRESHOLD = 9999.99
+    LOW_BALANCE_LEVEL = 50.0
+
     def __init__(self, account_number: int,
                  client_number: int,
                  balance: float,
@@ -31,6 +36,8 @@ class BankAccount(ABC):
             ValueError: When the account number and client numbers are not 
             integers.
         """
+        super().__init__()
+
         if isinstance(account_number, int):
             self.__account_number = account_number
         else:
@@ -93,7 +100,17 @@ class BankAccount(ABC):
         if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
             self.__balance = update_balance
-
+        
+        if self.__balance < BankAccount.LOW_BALANCE_LEVEL:
+            message = f"Low balance warning ${self.__balance:,.2f}: \
+                        on account {self.__account_number}."
+        
+        if amount > BankAccount.LARGE_TRANSACTION_THRESHOLD:
+            message = f"Large transaction ${amount:,.2f}: on account \
+                        {self.__account_number}."
+        
+        return message
+            
     def deposit(self, amount: float):
         """
         Deposit and update the balance of the BankAccount if the amount 
@@ -157,3 +174,23 @@ class BankAccount(ABC):
         To be implemented in subclasses.
         """
         pass
+
+    def attach(self, observer: Observer):
+        """
+        
+        """
+        return self._observers.append(observer)
+    
+    def detach(self, observer: Observer):
+        """
+        
+        """
+        return self._observers.remove(observer)
+
+    def notify(self, message: str):
+        """
+        
+        """
+        for Observer in self._observers:
+            Observer.update(message)
+
