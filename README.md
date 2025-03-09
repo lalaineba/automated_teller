@@ -42,3 +42,11 @@ BankAccount (superclass) abstract and having get_service_charges() an abstract
 method. This new abstract method must be implemented within each of the 
 subclasses. The calculations for get_service_charges() are different for each 
 account type, making the get_service_charges() a polymorphic method.
+
+## Strategy Pattern
+Strategy Pattern is being used in this application by creating a common 
+interface (ServiceChargeStrategy abstract class) for all the strategy 
+subclasses. Then, each strategy subclass will implement the abstract method of 
+the ServiceChargeStrategy class based on the specific requirements/behaviours.
+Then, these service charge strategies will be assigned to each BankAccount 
+type appropriately.
