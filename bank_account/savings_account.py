@@ -75,5 +75,5 @@ class SavingsAccount(BankAccount):
 
         return service_charge
         """
-        return MinimumBalanceStrategy.calculate_service_charges(self)
+        return self.__strategy.calculate_service_charges(self)
 

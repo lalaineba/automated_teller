@@ -40,7 +40,7 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
         """
 
         # if self._date_created < InvestmentAccount.TEN_YEARS_AGO:
-        if self._date_created < account.TEN_YEARS_AGO:
+        if self.__date_created < account.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
         
         else:

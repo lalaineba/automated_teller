@@ -83,4 +83,4 @@ class InvestmentAccount(BankAccount):
         
         return service_charge
         """
-        return ManagementFeeStrategy.calculate_service_charges(self)
+        return self.__strategy.calculate_service_charges(self)
