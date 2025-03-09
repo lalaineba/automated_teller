@@ -2,9 +2,12 @@
 Description: A class to manage Client objects.
 """
 __author__ = "Lalaine Balmediano"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from email_validator import validate_email, EmailNotValidError
+from patterns.observer import Observer
+from utility.file_utils import simulate_send_email
+import datetime
 
 class Client:
     """
@@ -103,3 +106,16 @@ class Client:
         """
         return(f"{self.__last_name.title()}, {self.__first_name.title()} " 
                + f"[{self.__client_number}] - {self.__email_address}")
+    
+    def update(self, message: str):
+        """
+        Performs some action if the observer has been notified.
+
+        Args:
+            message (str): The formatted string of the simulated email message.
+        """
+        subject = f"ALERT: Unusual Activity: {datetime}"
+        message = f"Notification for {self.__client_number}: \
+                    {self.__first_name} {self.__last_name}: {message}"
+        
+        return simulate_send_email(self.__email_address, subject, message)
