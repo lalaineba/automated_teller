@@ -32,7 +32,7 @@ except ValueError as e:
     print(e)
 
 try:
-    savings_account_1 = SavingsAccount(1, 17, 15000, date(2025, 3, 8), 100)
+    savings_account_1 = SavingsAccount(2, 17, 15000, date(2025, 3, 8), 100)
 
 except ValueError as e:
     print(e)
@@ -55,7 +55,7 @@ except ValueError as e:
     print(e)
 
 try:
-    savings_account_2 = SavingsAccount(2, 6, 6000, date(2025, 3, 8), 100)
+    savings_account_2 = SavingsAccount(2, 6, 15000, date(2025, 3, 8), 100)
 
 except ValueError as e:
     print(e)
@@ -79,7 +79,7 @@ except ValueError as e:
 
 # CLIENT 1 GETS NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
 try:
-    chequing_account_1.withdraw(10000)
+    chequing_account_1.withdraw(10001)
 
 except ValueError as e:
     print(e)
@@ -99,7 +99,23 @@ except ValueError as e:
     print(e)
 
 # CLIENT 2 DOESNT GET NOTIFIED FOR LARGE TRANSACTION
+try:
+    savings_account_2.deposit(10000)
 
+except ValueError as e:
+    print(e)
 
 # CLIENT 2 DOESNT GET NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
+try:
+    savings_account_2.withdraw(14999)
+
+except ValueError as e:
+    print(e)
+
 # CLIENT 2 DOESNT GET NOTIFIED FOR LOW BALANCE
+try:
+    savings_account_2.withdraw(9999)
+
+except ValueError as e:
+    print(e)
+

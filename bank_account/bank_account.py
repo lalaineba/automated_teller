@@ -106,12 +106,13 @@ class BankAccount(Subject, ABC):
         if self.__balance < BankAccount.LOW_BALANCE_LEVEL:
             message = (f"Low balance warning ${self.__balance:,.2f}: "
                     + f"on account {self.__account_number}.")
+            
             self.notify(message)
         
-        if amount > BankAccount.LARGE_TRANSACTION_THRESHOLD:
+        if abs(amount) > BankAccount.LARGE_TRANSACTION_THRESHOLD:
             message = (f"Large transaction ${amount:,.2f}: on account "
                        + f"{self.__account_number}.")
-        
+            
             self.notify(message)
             
     def deposit(self, amount: float):
