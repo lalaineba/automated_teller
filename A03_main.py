@@ -15,7 +15,7 @@ from client.client import Client
 
 # 2. Create a Client object with data of your choice.
 try:
-    client1 = Client(17, "Wonwoo", "Jeon", "wonu@pixell-river.com")
+    client_1 = Client(17, "Wonwoo", "Jeon", "wonu@pixell-river.com")
 
 except ValueError as e:
     print(e)
@@ -25,14 +25,14 @@ except ValueError as e:
 # 3b. Create a SavingsAccount object with data of your choice, using the client_number 
 # of the client created in step 2.
 try:
-    chequing_account1 = ChequingAccount(1, 17, 10049, date(2025, 3, 8), 
+    chequing_account_1 = ChequingAccount(1, 17, 10049, date(2025, 3, 8), 
                                        100, 0.05)
 
 except ValueError as e:
     print(e)
 
 try:
-    savings_account1 = SavingsAccount(1, 17, 15000, date(2025, 3, 8), 100)
+    savings_account_1 = SavingsAccount(1, 17, 15000, date(2025, 3, 8), 100)
 
 except ValueError as e:
     print(e)
@@ -41,25 +41,24 @@ except ValueError as e:
 # The Client object is an 'Observer' object.  
 # 4a.  Attach the Client object (created in step 1) to the ChequingAccount object (created in step 2).
 # 4a.  Attach the Client object (created in step 1) to the SavingsAccount object (created in step 2).
-chequing_account1.attach(client1)
-savings_account1.attach(client1)
+chequing_account_1.attach(client_1)
 
+savings_account_1.attach(client_1)
 
 # 5a. Create a second Client object with data of your choice.
 # 5b. Create a SavingsAccount object with data of your choice, using the client_number 
 # of the client created in this step.
 try:
-    client2 = Client(6, "Mingyu", "Kim", "gyu@pixell-river.com")
+    client_2 = Client(6, "Mingyu", "Kim", "gyu@pixell-river.com")
 
 except ValueError as e:
     print(e)
 
 try:
-    savings_account2 = SavingsAccount(2, 6, 6000, date(2025, 3, 8), 100)
+    savings_account_2 = SavingsAccount(2, 6, 6000, date(2025, 3, 8), 100)
 
 except ValueError as e:
     print(e)
-
 
 # 6. Use the ChequingAccount and SavingsAccount objects created 
 # in steps 3 and 5 above to perform transactions (deposits and withdraws) 
@@ -71,18 +70,36 @@ except ValueError as e:
 # ensure the methods are invoked using proper exception handling such 
 # that any exception messages are printed to the console.
 
-# CLIENT GETS NOTIFIED FOR LARGE TRANSACTION ONLY
-savings_account1.update_balance(10000)
+# CLIENT 1 GETS NOTIFIED FOR LARGE TRANSACTION ONLY
+try:
+    savings_account_1.deposit(10000)
 
-# CLIENT GETS NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING 
-chequing_account1.update_balance(-10000)
+except ValueError as e:
+    print(e)
 
-# CLIENT GETS NOTIFIED FOR LOW BALANCE ONLY
-chequing_account1.update_balance(-20)
+# CLIENT 1 GETS NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
+try:
+    chequing_account_1.withdraw(10000)
 
-# TRANSACTION THAT WONT NOTIFY THE CLIENT
-savings_account1.update_balance(50)
+except ValueError as e:
+    print(e)
+
+# CLIENT 1 GETS NOTIFIED FOR LOW BALANCE ONLY
+try:
+    chequing_account_1.withdraw(20)
+
+except ValueError as e:
+    print(e)
+
+# TRANSACTION THAT WONT NOTIFY THE CLIENT 1
+try:
+    savings_account_1.deposit(50)
+
+except ValueError as e:
+    print(e)
+
+# CLIENT 2 DOESNT GET NOTIFIED FOR LARGE TRANSACTION
 
 
-
-
+# CLIENT 2 DOESNT GET NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
+# CLIENT 2 DOESNT GET NOTIFIED FOR LOW BALANCE

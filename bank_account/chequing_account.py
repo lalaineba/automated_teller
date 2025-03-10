@@ -66,24 +66,9 @@ class ChequingAccount(BankAccount):
     
     def get_service_charges(self) -> float:
         """
-        Adds service charges based on the requirements.
-        If the ChequingAccount balance is greater than or equal to the 
-        overdraft limit, then the service charge is set to the 
-        BASE_SERVICE_CHARGE value.
-        Else, the service charge is calculated by a formula.
+        Applies service charges based on the appropriate strategy.
 
         Returns:
             float: The calculated service charge amount.
-        """
-        """
-        if self.balance >= self.__overdraft_limit: 
-            service_charge = self.BASE_SERVICE_CHARGE
-        
-        else:
-            service_charge = self.BASE_SERVICE_CHARGE + \
-                            (self.__overdraft_limit - self.balance) * \
-                            self.__overdraft_rate
-        
-        return service_charge
         """
         return self.__strategy.calculate_service_charges(self)

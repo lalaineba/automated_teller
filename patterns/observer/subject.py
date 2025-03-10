@@ -27,7 +27,8 @@ class Subject(ABC):
         Args:
             observer (Observer): The observer attached to the subject.
         """
-        self._observers.append(observer)
+        # self._observers.append(observer)
+        pass
 
     @abstractmethod
     def detach(self, observer: Observer):
@@ -38,7 +39,8 @@ class Subject(ABC):
         Args:
             observer (Observer): The observer detached from the subject.
         """
-        self._observers.remove(observer)
+        #self._observers.remove(observer)
+        pass
 
     @abstractmethod
     def notify(self, message: str):
@@ -49,5 +51,6 @@ class Subject(ABC):
         Args:
             message (str): The string representation of the alert message. 
         """
-        for observer in self._observers:
-            observer.update(message)
+        #for observer in self._observers:
+        #    observer.update(message)
+        pass

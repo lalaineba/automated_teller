@@ -98,21 +98,21 @@ class BankAccount(Subject, ABC):
         Args: 
             amount (float): The amount of transaction. 
         """
-        message = ""
         
         if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
             self.__balance = update_balance
         
         if self.__balance < BankAccount.LOW_BALANCE_LEVEL:
-            message = f"Low balance warning ${self.__balance:,.2f}: \
-                        on account {self.__account_number}."
+            message = (f"Low balance warning ${self.__balance:,.2f}: "
+                    + f"on account {self.__account_number}.")
+            self.notify(message)
         
         if amount > BankAccount.LARGE_TRANSACTION_THRESHOLD:
-            message = f"Large transaction ${amount:,.2f}: on account \
-                        {self.__account_number}."
+            message = (f"Large transaction ${amount:,.2f}: on account "
+                       + f"{self.__account_number}.")
         
-        return message
+            self.notify(message)
             
     def deposit(self, amount: float):
         """
@@ -180,19 +180,28 @@ class BankAccount(Subject, ABC):
 
     def attach(self, observer: Observer):
         """
-        
+        Attaches observers to the subject.
+
+        Args:
+            observer (Observer): The observer attached to the subject.
         """
         self._observers.append(observer)
     
     def detach(self, observer: Observer):
         """
-        
+        Detaches observers from the subject.
+
+        Args:
+            observer (Observer): The observer detached from the subject.
         """
         self._observers.remove(observer)
 
     def notify(self, message: str):
         """
-        
+        Notifies observers when an event takes place.
+
+        Args:
+            message (str): The string representation of the alert message. 
         """
         for observer in self._observers:
             observer.update(message)
