@@ -71,5 +71,18 @@ except ValueError as e:
 # ensure the methods are invoked using proper exception handling such 
 # that any exception messages are printed to the console.
 
+# CLIENT GETS NOTIFIED FOR LARGE TRANSACTION ONLY
+savings_account1.update_balance(10000)
+
 # CLIENT GETS NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING 
-chequing_account1.withdraw(10000)
+chequing_account1.update_balance(-10000)
+
+# CLIENT GETS NOTIFIED FOR LOW BALANCE ONLY
+chequing_account1.update_balance(-20)
+
+# TRANSACTION THAT WONT NOTIFY THE CLIENT
+savings_account1.update_balance(50)
+
+
+
+
