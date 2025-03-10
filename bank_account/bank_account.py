@@ -6,7 +6,8 @@ __version__ = "3.0.0"
 
 from abc import ABC, abstractmethod
 from datetime import date
-from patterns.observer import Observer, Subject
+from patterns.observer.observer import Observer
+from patterns.observer.subject import Subject
 
 class BankAccount(Subject, ABC):
     """
@@ -179,18 +180,18 @@ class BankAccount(Subject, ABC):
         """
         
         """
-        return self._observers.append(observer)
+        self._observers.append(observer)
     
     def detach(self, observer: Observer):
         """
         
         """
-        return self._observers.remove(observer)
+        self._observers.remove(observer)
 
     def notify(self, message: str):
         """
         
         """
-        for Observer in self._observers:
-            Observer.update(message)
+        for observer in self._observers:
+            observer.update(message)
 

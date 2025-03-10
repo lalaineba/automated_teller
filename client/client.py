@@ -5,7 +5,7 @@ __author__ = "Lalaine Balmediano"
 __version__ = "2.0.0"
 
 from email_validator import validate_email, EmailNotValidError
-from patterns.observer import Observer
+from patterns.observer.observer import Observer
 from utility.file_utils import simulate_send_email
 import datetime
 
@@ -119,4 +119,6 @@ class Client:
         message = f"Notification for {self.__client_number}: \
                     {self.__first_name} {self.__last_name}: {message}"
         
-        return simulate_send_email(self.__email_address, subject, message)
+        #return (simulate_send_email(self.__email_address, subject, message))
+        print(f"{simulate_send_email\
+                 ({self.__email_address}, {subject}, {message})}")
