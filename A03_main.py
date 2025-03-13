@@ -77,7 +77,7 @@ try:
 except ValueError as e:
     print(e)
 
-# CLIENT 1 GETS NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
+# CLIENT 1 GETS NOTIFIED FOR BOTH LARGE TRANSACTION AND LOW BALANCE WARNING
 try:
     chequing_account_1.withdraw(10001)
 
@@ -105,16 +105,17 @@ try:
 except ValueError as e:
     print(e)
 
-# CLIENT 2 DOESNT GET NOTIFIED FOR LARGE TRANSACTION AND LOW BALANCE WARNING
+# CLIENT 2 DOESNT GET NOTIFIED FOR BOTH 
+# LARGE TRANSACTION AND LOW BALANCE WARNING
 try:
-    savings_account_2.withdraw(14999)
+    savings_account_2.withdraw(24960)
 
 except ValueError as e:
     print(e)
 
 # CLIENT 2 DOESNT GET NOTIFIED FOR LOW BALANCE
 try:
-    savings_account_2.withdraw(9999)
+    savings_account_2.withdraw(20)
 
 except ValueError as e:
     print(e)

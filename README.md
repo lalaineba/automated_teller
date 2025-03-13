@@ -50,3 +50,11 @@ subclasses. Then, each strategy subclass will implement the abstract method of
 the ServiceChargeStrategy class based on the specific requirements/behaviours.
 Then, these service charge strategies will be assigned to each BankAccount 
 type appropriately.
+
+## Observer Pattern
+Observer Pattern is being used in this application to ensure that proper 
+communication takes place in the clients of the bank. The Client class is 
+the Observer in the Observer Pattern implementation, so it means that the 
+client will receive the updates (message) when a certain event takes place in 
+their account (like large transactions / low balance).
+

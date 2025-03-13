@@ -98,7 +98,6 @@ class BankAccount(Subject, ABC):
         Args: 
             amount (float): The amount of transaction. 
         """
-        
         if isinstance(amount, (int, float)):
             update_balance = float(amount + self.__balance)
             self.__balance = update_balance
