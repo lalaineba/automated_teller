@@ -43,7 +43,7 @@ class ManagementFeeStrategy(ServiceChargeStrategy):
         Returns:
             float: The value of the calculated service charges.
         """
-        if self.__date_created < account.TEN_YEARS_AGO:
+        if self.__date_created < self.TEN_YEARS_AGO:
             service_charge = self.BASE_SERVICE_CHARGE
         
         else:
