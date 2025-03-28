@@ -3,6 +3,7 @@ __version__ = "1.0.0"
 __credits__ = "Lalaine Balmediano"
 
 from client.client import Client
+from bank_account import *
 import os
 import sys
 # THIS LINE IS NEEDED SO THAT THE GIVEN TESTING 
@@ -82,8 +83,49 @@ def load_data()->tuple[dict,dict]:
     with open(accounts_csv_path, newline='') as csvfile:
         reader = csv.DictReader(csvfile)  
 
+        for row in reader:
+            try:
+                account_number = int(row['account_number'])
+                client_number = int(row['client_number'])
+                balance = float(row['balance'])
+                date_created = date(row['date_created'])
+                account_type = str(row['account_type'])
+                overdraft_limit = float(row['overdraft_limit'])
+                overdraft_rate = float(row['overdraft_rate'])
+                management_fee = float(row['management_fee'])
+                minimum_balance = float(row['minimum_balance'])
+            
+                if account_type == 'ChequingAccount':
+                    accounts[client_number] = ChequingAccount\
+                        (account_number, client_number, balance, date_created, \
+                        overdraft_limit, overdraft_rate)
+                
+                elif account_type == 'InvestmentAccount':
+                    accounts[client_number] = InvestmentAccount\
+                        (account_number, client_number, balance, date_created, \
+                        management_fee)
+                    
+                elif account_type == 'SavingsAccount':
+                    accounts[client_number] = SavingsAccount\
+                        (account_number, client_number, balance, date_created, \
+                        minimum_balance)
+
+                else:
+                    logging.error('Not a valid account type.')
+            
+            except Exception:
+                logging.error('Unable to create bank account: {e}')
+
+        if client_number in client_listing:
+            accounts[account_number] = BankAccount\
+                (account_number, client_number, balance, date_created)
+        
+        else:
+            logging.error(f"Bank Account: {account_number} contains invalid \
+                          Client Number: {client_number}")
+
     # RETURN STATEMENT
-    
+        return client_listing, accounts
 
 
 def update_data(updated_account: BankAccount) -> None:
