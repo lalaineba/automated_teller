@@ -1,7 +1,8 @@
 __author__ = "ACE Faculty"
 __version__ = "1.0.0"
-__credits__ = ""
+__credits__ = "Lalaine Balmediano"
 
+from client.client import Client
 import os
 import sys
 # THIS LINE IS NEEDED SO THAT THE GIVEN TESTING 
@@ -10,6 +11,8 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 import csv
 from datetime import datetime
 import logging
+
+
 
 # *******************************************************************************
 # GIVEN LOGGING AND FILE ACCESS CODE
@@ -61,7 +64,19 @@ def load_data()->tuple[dict,dict]:
     # READ CLIENT DATA 
     with open(clients_csv_path, newline='') as csvfile:
         reader = csv.DictReader(csvfile)
-        
+
+        for row in reader:
+            try:
+                client_number = int(row['client_number'])
+                first_name = str(row['first_name'])
+                last_name = str(row['last_name'])
+                email_address = str(row['email_address'])
+
+                client_listing[client_number] = Client\
+                    (client_number, first_name, last_name, email_address)
+            
+            except Exception:
+                logging.error('Unable to create client: {e}')
 
     # READ ACCOUNT DATA
     with open(accounts_csv_path, newline='') as csvfile:
