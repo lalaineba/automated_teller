@@ -30,6 +30,17 @@ Pattern will be introduced. Using the Observer Pattern a client will be
 notified whenever a large transaction takes place and/or whenever an account 
 balance drops below a minimum value.
 
+Assignment 4: Programming Paradigms
+We will create a responsive Windows application using PySide6, focusing on event
+handling to ensure our application can interact dynamically with user actions. 
+We will use inheritance to extend provided superclasses with predefined window 
+design, illustrating the power and flexibility of the OOP paradigm. We will 
+manage application data by reading from files and organizing this data into 
+dictionaries, which will serve as the backbone for processing and manipulation 
+within the app. This assignment will bolster your understanding of event-driven 
+programming as well as enhance your skills in data management, providing a 
+holistic approach to developing modern applications with PySide6.
+
 
 ## Encapsulation
 Encapsulation was achieved in the BankAccount class by grouping the attributes 
