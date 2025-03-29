@@ -3,7 +3,14 @@ __version__ = "1.0.0"
 __credits__ = "Lalaine Balmediano"
 
 from client.client import Client
-from bank_account import *
+
+# Import Package for bank_account not working
+# from bank_account import *
+from bank_account.bank_account import BankAccount
+from bank_account.chequing_account import ChequingAccount
+from bank_account.investment_account import InvestmentAccount
+from bank_account.savings_account import SavingsAccount
+
 import os
 import sys
 # THIS LINE IS NEEDED SO THAT THE GIVEN TESTING 
@@ -69,15 +76,17 @@ def load_data()->tuple[dict,dict]:
         for row in reader:
             try:
                 client_number = int(row['client_number'])
-                first_name = str(row['first_name'])
-                last_name = str(row['last_name'])
-                email_address = str(row['email_address'])
+                #first_name = str(row['first_name'])
+                #last_name = str(row['last_name'])
+                first_name = row['first_name']
+                last_name = row['last_name']
+                email_address = row['email_address']
 
                 client_listing[client_number] = Client\
                     (client_number, first_name, last_name, email_address)
             
-            except Exception:
-                logging.error('Unable to create client: {e}')
+            except Exception as e:
+                logging.error(f"Unable to create client: {e}")
 
     # READ ACCOUNT DATA
     with open(accounts_csv_path, newline='') as csvfile:
@@ -85,44 +94,45 @@ def load_data()->tuple[dict,dict]:
 
         for row in reader:
             try:
+                # Common attributes in each bank account type
                 account_number = int(row['account_number'])
                 client_number = int(row['client_number'])
                 balance = float(row['balance'])
-                date_created = date(row['date_created'])
-                account_type = str(row['account_type'])
-                overdraft_limit = float(row['overdraft_limit'])
-                overdraft_rate = float(row['overdraft_rate'])
-                management_fee = float(row['management_fee'])
-                minimum_balance = float(row['minimum_balance'])
-            
+                date_created = datetime(row['date_created'])
+                account_type = row['account_type']
+
                 if account_type == 'ChequingAccount':
-                    accounts[client_number] = ChequingAccount\
+                    overdraft_limit = float(row['overdraft_limit'])
+                    overdraft_rate = float(row['overdraft_rate'])
+                    accounts = ChequingAccount\
                         (account_number, client_number, balance, date_created, \
                         overdraft_limit, overdraft_rate)
                 
                 elif account_type == 'InvestmentAccount':
-                    accounts[client_number] = InvestmentAccount\
+                    management_fee = float(row['management_fee'])
+                    accounts = InvestmentAccount\
                         (account_number, client_number, balance, date_created, \
                         management_fee)
                     
                 elif account_type == 'SavingsAccount':
-                    accounts[client_number] = SavingsAccount\
+                    minimum_balance = float(row['minimum_balance'])
+                    accounts = SavingsAccount\
                         (account_number, client_number, balance, date_created, \
                         minimum_balance)
 
                 else:
                     logging.error('Not a valid account type.')
             
-            except Exception:
-                logging.error('Unable to create bank account: {e}')
+            except Exception as e:
+                logging.error(f"Unable to create bank account: {e}")
 
         if client_number in client_listing:
             accounts[account_number] = BankAccount\
                 (account_number, client_number, balance, date_created)
         
         else:
-            logging.error(f"Bank Account: {account_number} contains invalid \
-                          Client Number: {client_number}")
+            logging.error(f"Bank Account: {account_number} contains invalid "
+                          + f"Client Number: {client_number}")
 
     # RETURN STATEMENT
         return client_listing, accounts
