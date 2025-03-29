@@ -2,14 +2,8 @@ __author__ = "ACE Faculty"
 __version__ = "1.0.0"
 __credits__ = "Lalaine Balmediano"
 
+from bank_account import *
 from client.client import Client
-
-# Import Package for bank_account not working
-# from bank_account import *
-from bank_account.bank_account import BankAccount
-from bank_account.chequing_account import ChequingAccount
-from bank_account.investment_account import InvestmentAccount
-from bank_account.savings_account import SavingsAccount
 
 import os
 import sys
@@ -19,8 +13,6 @@ sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 import csv
 from datetime import datetime
 import logging
-
-
 
 # *******************************************************************************
 # GIVEN LOGGING AND FILE ACCESS CODE
