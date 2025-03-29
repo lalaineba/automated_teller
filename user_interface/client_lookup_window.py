@@ -34,55 +34,52 @@ class ClientLookupWindow(LookupWindow):
         This method is a slot for the signal that occurs when the 
         user clicks the Lookup Client button.
         """
-        client_number = int(self.client_number_edit.text())
-        if not isinstance (client_number, int):
-            reply = QMessageBox.information(self, "Input Error", \
-                "The client number must be a numeric value.", QMessageBox.OK)
-
-            if reply == QMessageBox.OK:
-                self.reset_display()
+        try:
+            client_number = int(self.client_number_edit.text())
         
+        except ValueError: 
+            QMessageBox.information(self, "Input Error", \
+                "The client number must be a numeric value.", QMessageBox.Ok)
+
+            self.reset_display()
             return
         
-        if client_number not in self.__client_listing.keys():
-            reply = QMessageBox.information(self, "Not Found", \
-                f"Client number: {client_number} not found.", QMessageBox.OK)
-            
-            if reply == QMessageBox.OK:
-                self.reset_display()
-            
+        if client_number not in self.__client_listing:
+            QMessageBox.information(self, "Not Found", \
+                f"Client number: {client_number} not found.", QMessageBox.Ok)
+
+            self.reset_display()
             return
         
         else:
-            first_name = self.__client_listing.get("first_name")
-            last_name = self.__client_listing.get("last_name")
+            client = self.__client_listing[client_number]
 
             self.client_info_label.setText\
-                (f"Client Name: {first_name} {last_name}")
+                (f"Client Name: {client.first_name} {client.last_name}")
 
-        for account in self.__accounts:
+        for account in self.__accounts.items():
             if client_number == self.__accounts[client_number]:
 
                 row_position = self.account_table.rowCount()
                 self.account_table.insertRow(row_position)
 
-                account_number_item = QTableWidgetItem(str(self.__accounts.get("account_number")))
+                account_number_item = QTableWidgetItem(str(self.__accounts.account_number))
                 self.account_table.setItem(0, 0, account_number_item)
                 account_number_item.setTextAlignment(Qt.AlignCenter)
 
                 # Missing $ :.,2f
-                balance_item = QTableWidgetItem(self.__accounts.get("balance"))
+                balance_item = QTableWidgetItem(self.__accounts.balance)
                 self.account_table.setItem(0, 1, balance_item)
 
-                date_created_item = QTableWidgetItem(str(self.__accounts.get("date_created")))
+                date_created_item = QTableWidgetItem(str(self.__accounts.date_created))
                 self.account_table.setItem(0, 2, date_created_item)
                 date_created_item.setTextAlignment(Qt.AlignCenter)
 
-                account_type_item = QTableWidgetItem(self.__accounts.get(__class__.__name__))
+                account_type_item = QTableWidgetItem(self.__accounts._class__.__name__)
                 self.account_table.setItem(0, 3, account_type_item)
                 account_type_item.setTextAlignment(Qt.AlignCenter)
 
-            self.account_table.resizeColumnsToContents()
+        self.account_table.resizeColumnsToContents()
 
 
 
