@@ -75,12 +75,12 @@ def load_data()->tuple[dict,dict]:
 
         for row in reader:
             try:
-                client_number = int(row['client_number'])
+                client_number = int(row["client_number"])
                 #first_name = str(row['first_name'])
                 #last_name = str(row['last_name'])
-                first_name = row['first_name']
-                last_name = row['last_name']
-                email_address = row['email_address']
+                first_name = row["first_name"]
+                last_name = row["last_name"]
+                email_address = row["email_address"]
 
                 client_listing[client_number] = Client\
                     (client_number, first_name, last_name, email_address)
@@ -95,48 +95,47 @@ def load_data()->tuple[dict,dict]:
         for row in reader:
             try:
                 # Common attributes in each bank account type
-                account_number = int(row['account_number'])
-                client_number = int(row['client_number'])
-                balance = float(row['balance'])
-                date_created = datetime(row['date_created'])
-                account_type = row['account_type']
+                account_number = int(row["account_number"])
+                client_number = int(row["client_number"])
+                balance = float(row["balance"])
+                date_created = datetime.strptime(row["date_created"],\
+                                                 "%Y-%m-%d").date()
+                account_type = row["account_type"]
 
-                if account_type == 'ChequingAccount':
-                    overdraft_limit = float(row['overdraft_limit'])
-                    overdraft_rate = float(row['overdraft_rate'])
-                    accounts = ChequingAccount\
+                if account_type == "ChequingAccount":
+                    overdraft_limit = float(row["overdraft_limit"])
+                    overdraft_rate = float(row["overdraft_rate"])
+                    account = ChequingAccount\
                         (account_number, client_number, balance, date_created, \
                         overdraft_limit, overdraft_rate)
                 
-                elif account_type == 'InvestmentAccount':
-                    management_fee = float(row['management_fee'])
-                    accounts = InvestmentAccount\
+                elif account_type == "InvestmentAccount":
+                    management_fee = float(row["management_fee"])
+                    account = InvestmentAccount\
                         (account_number, client_number, balance, date_created, \
                         management_fee)
                     
-                elif account_type == 'SavingsAccount':
+                elif account_type == "SavingsAccount":
                     minimum_balance = float(row['minimum_balance'])
-                    accounts = SavingsAccount\
-                        (account_number, client_number, balance, date_created, \
-                        minimum_balance)
+                    account = SavingsAccount\
+                        (account_number, client_number, balance,\
+                         date_created, minimum_balance)
 
                 else:
-                    logging.error('Not a valid account type.')
-            
+                    raise ValueError("Not a valid account type.")
+                
+                if client_number in client_listing:
+                    accounts[account_number] = account
+                
+                else:
+                    logging.error(f"Bank Account: {account_number} contains "
+                                + f"invalid Client Number: {client_number}")
+        
             except Exception as e:
                 logging.error(f"Unable to create bank account: {e}")
 
-        if client_number in client_listing:
-            accounts[account_number] = BankAccount\
-                (account_number, client_number, balance, date_created)
-        
-        else:
-            logging.error(f"Bank Account: {account_number} contains invalid "
-                          + f"Client Number: {client_number}")
-
     # RETURN STATEMENT
-        return client_listing, accounts
-
+    return (client_listing, accounts)
 
 def update_data(updated_account: BankAccount) -> None:
     """
