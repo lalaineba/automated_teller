@@ -4,7 +4,7 @@ __credits__ = "Lalaine Balmediano"
 
 from ui_superclasses.details_window import DetailsWindow
 from PySide6.QtWidgets import QMessageBox
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Signal, Slot
 from bank_account.bank_account import BankAccount
 import copy
 
@@ -35,9 +35,42 @@ class AccountDetailsWindow(DetailsWindow):
         if not isinstance (account, BankAccount): 
             DetailsWindow.reject()
 
-   
+    @Slot()
     def __on_apply_transaction(self):
-        pass
+        """
+        This method is a slot for the signal that occurs when the 
+        user clicks the Deposit or Withdraw button.
+        """
+        try:
+            transaction_amount = float(self.transaction_amount_edit.text())
+        
+        except ValueError:
+            QMessageBox.information(self, "Invalid Data", \
+                "Amount must be numeric.", QMessageBox.Ok)
+            
+            self.transaction_amount_edit.setFocus()
+            return
+        
+        try:
+            if self.sender() == self.deposit_button:
+                transaction = "Deposit"
+                self.__account.deposit(transaction_amount)
+            
+            elif self.sender() == self.withdraw_button:
+                transaction = "Withdraw"
+                self.__account.withdraw(transaction_amount)
+            
+            self.balance_label.setText(str(f"${self.__account.balance:,.2f}"))
+            self.transaction_amount_edit.setText('')
+            self.transaction_amount_edit.setFocus()
 
+        except Exception as e:
+            QMessageBox.information(self, f"{transaction} Failed",\
+                                    f"{e}", QMessageBox.Ok)
+            
+            self.transaction_amount_edit.setText('')
+            self.transaction_amount_edit.setFocus()
+               
+    @Slot()
     def __on_exit(self):
         pass
