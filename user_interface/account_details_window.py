@@ -73,4 +73,8 @@ class AccountDetailsWindow(DetailsWindow):
                
     @Slot()
     def __on_exit(self):
-        pass
+        """
+        This method is a slot for the signal that occurs when the 
+        user clicks the Exit button.
+        """
+        self.close()
