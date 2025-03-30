@@ -22,9 +22,22 @@ class AccountDetailsWindow(DetailsWindow):
         """
         super().__init__()
 
-        #self.__account = account
-        #return copy.deepcopy(self.__account)
+        self.__account = account
+        account = copy.deepcopy(self.__account)
+
+        self.account_number_label.setText(str(account.account_number))
+        self.balance_label.setText(str(f"${account.balance:,.2f}"))
+
+        self.deposit_button.clicked.connect(self.__on_apply_transaction)
+        self.withdraw_button.clicked.connect(self.__on_apply_transaction)
+        self.exit_button.clicked.connect(self.__on_exit)
+
+        if not isinstance (account, BankAccount): 
+            DetailsWindow.reject()
 
    
-   # def __on_apply_transaction(self):
-# def __on_exit(self):
+    def __on_apply_transaction(self):
+        pass
+
+    def __on_exit(self):
+        pass
