@@ -25,8 +25,8 @@ class ClientLookupWindow(LookupWindow):
         self.__client_listing, self.__accounts = load_data()
 
         self.lookup_button.clicked.connect(self.__on_lookup_client)
-        #self.client_number_edit.textChanged.connect(self.__on_text_changed)
-        #self.account_table.cellClicked.connect(self.__on_select_account)
+        self.client_number_edit.textChanged.connect(self.__on_text_changed)
+        self.account_table.cellClicked.connect(self.__on_select_account)
 
     @Slot()
     def __on_lookup_client(self):
@@ -57,29 +57,74 @@ class ClientLookupWindow(LookupWindow):
             self.client_info_label.setText\
                 (f"Client Name: {client.first_name} {client.last_name}")
 
-        for account in self.__accounts.items():
+        self.account_table.setRowCount(len(self.__accounts))
+        row = 0
+
+        for account in self.__accounts:
+            """if account == self.__accounts[client_number]:
+            """
             if client_number == self.__accounts[client_number]:
-
-                row_position = self.account_table.rowCount()
-                self.account_table.insertRow(row_position)
-
-                account_number_item = QTableWidgetItem(str(self.__accounts.account_number))
-                self.account_table.setItem(0, 0, account_number_item)
+                account_number_item = QTableWidgetItem(str(account.account_number))
+                balance_item = QTableWidgetItem(f"${account.balance:,.2f}")
+                date_created_item = QTableWidgetItem(str(account.date_created))
+                account_type_item = QTableWidgetItem(__class__.__name__)
+                
+                # Text alignment
                 account_number_item.setTextAlignment(Qt.AlignCenter)
-
-                # Missing $ :.,2f
-                balance_item = QTableWidgetItem(self.__accounts.balance)
-                self.account_table.setItem(0, 1, balance_item)
-
-                date_created_item = QTableWidgetItem(str(self.__accounts.date_created))
-                self.account_table.setItem(0, 2, date_created_item)
                 date_created_item.setTextAlignment(Qt.AlignCenter)
-
-                account_type_item = QTableWidgetItem(self.__accounts._class__.__name__)
-                self.account_table.setItem(0, 3, account_type_item)
                 account_type_item.setTextAlignment(Qt.AlignCenter)
+            
+                # Place items to the table
+                self.account_table.setItem(0, 0, account_number_item)
+                self.account_table.setItem(0, 1, balance_item)
+                self.account_table.setItem(0, 2, date_created_item)
+                self.account_table.setItem(0, 3, account_type_item)
+
+                row += 1
 
         self.account_table.resizeColumnsToContents()
+    
+    @Slot()
+    def __on_text_changed(self):
+        """
+        This method is a slot for the signal that occurs when the user modifies
+        the client number in the client_number_edit widget. 
+        """
+        self.account_table.setRowCount(0)
+    
+    @Slot(int, int)
+    def __on_select_account(self, row: int, column: int) -> None:
+        """
+        This method is a slot for the signal that occurs when the user clicks
+        on an account. Obtains values from a clicked row.
+
+        Args:
+            row (int): Row that has been clicked on.
+            column(int): Column that has been clicked on.
+        """
+        account_number_item = self.account_table.item(row, 0).text()
+        account_number = int(account_number_item)
+
+        # if account_number_item != '':
+
+        if account_number in self.__accounts:
+            account = self.__accounts[account_number]
+            account_details = AccountDetailsWindow(account)
+            account_details.exec_()
+
+        # Validation (not visible): selected account not in accounts dictionary
+        if account_number_item not in self.__accounts:
+            QMessageBox.information(self, "No Bank Account", \
+                "Bank Account selected does not exist.", QMessageBox.Ok)
+            return
+        
+        # Validation (not visible): account_number is null
+        if account_number_item is None:
+            QMessageBox.information(self, "Invalid Selection", \
+                "Please select a valid record.", QMessageBox.Ok)
+            return
+        
+
 
 
 
