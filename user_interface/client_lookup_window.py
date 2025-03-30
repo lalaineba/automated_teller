@@ -119,13 +119,36 @@ class ClientLookupWindow(LookupWindow):
         if account_number in self.__accounts:
             account = self.__accounts[account_number]
             account_details = AccountDetailsWindow(account)
+
+            # Connect signal emitted by AccountDetailsWindow to slot
+            account_details.balance_updated.connect(self.__update_data)
+
             account_details.exec_()
 
         # Validation (not visible): selected account not in accounts dictionary
         else:
             QMessageBox.information(self, "No Bank Account", \
                 "Bank Account selected does not exist.", QMessageBox.Ok)      
-        
+    
+    @Slot(BankAccount)
+    def __update_data(self, account: BankAccount):
+        """
+        Updates the balance based on the updates (successful transactions) 
+        made in another window. This slot receives the signal from the 
+        AccountDetailsWindow.
+
+        Args:
+            account (BankAccount): The bank account to be updated.
+        """
+        for row in range(self.account_table.rowCount()):
+            if self.account_table.item(row, 0).text() ==\
+                    str(account.account_number):
+                self.account_table.item(row, 1).setText\
+                    (f"${account.balance:,.2f}")
+            
+            self.__accounts[account.account_number] = account
+            update_data(account)
+
 
         
         

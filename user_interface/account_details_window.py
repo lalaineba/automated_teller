@@ -12,6 +12,9 @@ class AccountDetailsWindow(DetailsWindow):
     """
     A class used to display account details and perform bank account transactions.
     """
+    # Signal object that will emit updated BankAccount
+    balance_updated = Signal(BankAccount)
+
     def __init__(self, account: BankAccount) -> None:
         """
         Initializes a new instance of the ExtendedAccountDetails window.
@@ -64,13 +67,19 @@ class AccountDetailsWindow(DetailsWindow):
             self.transaction_amount_edit.setText('')
             self.transaction_amount_edit.setFocus()
 
+            # Emit signal after successful transaction
+            self.balance_updated.emit(self.__account)
+
         except Exception as e:
             QMessageBox.information(self, f"{transaction} Failed",\
                                     f"{e}", QMessageBox.Ok)
             
             self.transaction_amount_edit.setText('')
             self.transaction_amount_edit.setFocus()
-               
+        
+            # Emit the signal passing the updated account
+            self.balance_updated.emit(self.__account)
+
     @Slot()
     def __on_exit(self):
         """
