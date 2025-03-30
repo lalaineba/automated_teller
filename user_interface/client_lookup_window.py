@@ -57,28 +57,31 @@ class ClientLookupWindow(LookupWindow):
             self.client_info_label.setText\
                 (f"Client Name: {client.first_name} {client.last_name}")
 
-        self.account_table.setRowCount(len(self.__accounts))
+        self.account_table.setRowCount(0)
         row = 0
 
-        for account in self.__accounts:
-            """if account == self.__accounts[client_number]:
-            """
-            if client_number == self.__accounts[client_number]:
-                account_number_item = QTableWidgetItem(str(account.account_number))
+        #WHY NOT self.__accounts.items() ??
+        for account in self.__accounts.values():
+            if account.client_number == client_number:
+                self.account_table.insertRow(row)
+
+                account_number_item = QTableWidgetItem\
+                    (str(account.account_number))
                 balance_item = QTableWidgetItem(f"${account.balance:,.2f}")
-                date_created_item = QTableWidgetItem(str(account.date_created))
-                account_type_item = QTableWidgetItem(__class__.__name__)
+                date_created_item = QTableWidgetItem(str(account._date_created))
+                account_type_item = QTableWidgetItem(account.__class__.__name__)
                 
                 # Text alignment
                 account_number_item.setTextAlignment(Qt.AlignCenter)
+                balance_item.setTextAlignment(Qt.AlignRight | Qt.AlignCenter)
                 date_created_item.setTextAlignment(Qt.AlignCenter)
                 account_type_item.setTextAlignment(Qt.AlignCenter)
             
                 # Place items to the table
-                self.account_table.setItem(0, 0, account_number_item)
-                self.account_table.setItem(0, 1, balance_item)
-                self.account_table.setItem(0, 2, date_created_item)
-                self.account_table.setItem(0, 3, account_type_item)
+                self.account_table.setItem(row, 0, account_number_item)
+                self.account_table.setItem(row, 1, balance_item)
+                self.account_table.setItem(row, 2, date_created_item)
+                self.account_table.setItem(row, 3, account_type_item)
 
                 row += 1
 
@@ -105,7 +108,13 @@ class ClientLookupWindow(LookupWindow):
         account_number_item = self.account_table.item(row, 0).text()
         account_number = int(account_number_item)
 
-        # if account_number_item != '':
+        # Validation (not visible): account_number is null
+        if account_number_item is None:
+            QMessageBox.information(self, "Invalid Selection", \
+                "Please select a valid record.", QMessageBox.Ok)
+            return
+        
+        # if account_number_item == '':
 
         if account_number in self.__accounts:
             account = self.__accounts[account_number]
@@ -113,16 +122,11 @@ class ClientLookupWindow(LookupWindow):
             account_details.exec_()
 
         # Validation (not visible): selected account not in accounts dictionary
-        if account_number_item not in self.__accounts:
+        else:
             QMessageBox.information(self, "No Bank Account", \
-                "Bank Account selected does not exist.", QMessageBox.Ok)
-            return
+                "Bank Account selected does not exist.", QMessageBox.Ok)      
         
-        # Validation (not visible): account_number is null
-        if account_number_item is None:
-            QMessageBox.information(self, "Invalid Selection", \
-                "Please select a valid record.", QMessageBox.Ok)
-            return
+
         
         
 

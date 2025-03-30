@@ -21,8 +21,10 @@ class AccountDetailsWindow(DetailsWindow):
             None
         """
         super().__init__()
-        self.__account = account
-        return copy.deepcopy(self.__account)
 
-    def __on_apply_transaction(self):
-    def __on_exit(self):
+        #self.__account = account
+        #return copy.deepcopy(self.__account)
+
+   
+   # def __on_apply_transaction(self):
+# def __on_exit(self):
