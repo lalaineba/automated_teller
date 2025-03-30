@@ -1,6 +1,6 @@
 __author__ = "ACE Faculty"
 __version__ = "1.0.0"
-__credits__ = ""
+__credits__ = "Lalaine Balmediano"
 
 from ui_superclasses.details_window import DetailsWindow
 from PySide6.QtWidgets import QMessageBox
@@ -21,3 +21,8 @@ class AccountDetailsWindow(DetailsWindow):
             None
         """
         super().__init__()
+        self.__account = account
+        return copy.deepcopy(self.__account)
+
+    def __on_apply_transaction(self):
+    def __on_exit(self):

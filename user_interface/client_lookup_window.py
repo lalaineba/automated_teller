@@ -124,6 +124,7 @@ class ClientLookupWindow(LookupWindow):
                 "Please select a valid record.", QMessageBox.Ok)
             return
         
+        
 
 
 
