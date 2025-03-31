@@ -46,15 +46,11 @@ accounts_csv_path = os.path.join(data_dir, 'accounts.csv')
 # END GIVEN LOGGING AND FILE ACCESS CODE
 # *******************************************************************************
 
-
-
-
-
-
 def load_data()->tuple[dict,dict]:
     """
     Populates a client dictionary and an account dictionary with 
     corresponding data from files within the data directory.
+
     Returns:
         tuple containing client dictionary and account dictionary.
     """
@@ -68,8 +64,6 @@ def load_data()->tuple[dict,dict]:
         for row in reader:
             try:
                 client_number = int(row["client_number"])
-                #first_name = str(row['first_name'])
-                #last_name = str(row['last_name'])
                 first_name = row["first_name"]
                 last_name = row["last_name"]
                 email_address = row["email_address"]
@@ -104,11 +98,11 @@ def load_data()->tuple[dict,dict]:
                 elif account_type == "InvestmentAccount":
                     management_fee = float(row["management_fee"])
                     account = InvestmentAccount\
-                        (account_number, client_number, balance, date_created, \
+                        (account_number, client_number, balance, date_created,\
                         management_fee)
                     
                 elif account_type == "SavingsAccount":
-                    minimum_balance = float(row['minimum_balance'])
+                    minimum_balance = float(row["minimum_balance"])
                     account = SavingsAccount\
                         (account_number, client_number, balance,\
                          date_created, minimum_balance)
@@ -155,7 +149,6 @@ def update_data(updated_account: BankAccount) -> None:
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         writer.writerows(updated_rows)
-
 
 # GIVEN TESTING SECTION:
 if __name__ == "__main__":

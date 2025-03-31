@@ -60,7 +60,6 @@ class ClientLookupWindow(LookupWindow):
         self.account_table.setRowCount(0)
         row = 0
 
-        #WHY NOT self.__accounts.items() ??
         for account in self.__accounts.values():
             if account.client_number == client_number:
                 self.account_table.insertRow(row)
@@ -113,8 +112,6 @@ class ClientLookupWindow(LookupWindow):
             QMessageBox.information(self, "Invalid Selection", \
                 "Please select a valid record.", QMessageBox.Ok)
             return
-        
-        # if account_number_item == '':
 
         if account_number in self.__accounts:
             account = self.__accounts[account_number]

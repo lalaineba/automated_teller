@@ -36,7 +36,7 @@ class AccountDetailsWindow(DetailsWindow):
         self.exit_button.clicked.connect(self.__on_exit)
 
         if not isinstance (account, BankAccount): 
-            DetailsWindow.reject()
+            self.reject()
 
     @Slot()
     def __on_apply_transaction(self):
