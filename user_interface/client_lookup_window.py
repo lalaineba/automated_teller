@@ -21,7 +21,6 @@ class ClientLookupWindow(LookupWindow):
         Initializes a new instance of the client lookup.
         """
         super().__init__()
-        
         self.__client_listing, self.__accounts = load_data()
 
         self.lookup_button.clicked.connect(self.__on_lookup_client)
