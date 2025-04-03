@@ -80,7 +80,6 @@ def load_data()->tuple[dict,dict]:
 
         for row in reader:
             try:
-                # Common attributes in each bank account type
                 account_number = int(row["account_number"])
                 client_number = int(row["client_number"])
                 balance = float(row["balance"])
@@ -92,7 +91,7 @@ def load_data()->tuple[dict,dict]:
                     overdraft_limit = float(row["overdraft_limit"])
                     overdraft_rate = float(row["overdraft_rate"])
                     account = ChequingAccount\
-                        (account_number, client_number, balance, date_created, \
+                        (account_number, client_number, balance, date_created,\
                         overdraft_limit, overdraft_rate)
                 
                 elif account_type == "InvestmentAccount":
@@ -105,7 +104,7 @@ def load_data()->tuple[dict,dict]:
                     minimum_balance = float(row["minimum_balance"])
                     account = SavingsAccount\
                         (account_number, client_number, balance,\
-                         date_created, minimum_balance)
+                        date_created, minimum_balance)
 
                 else:
                     raise ValueError("Not a valid account type.")

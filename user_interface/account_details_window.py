@@ -10,7 +10,8 @@ import copy
 
 class AccountDetailsWindow(DetailsWindow):
     """
-    A class used to display account details and perform bank account transactions.
+    A class used to display account details and perform bank account 
+    transactions.
     """
     # Signal object that will emit updated BankAccount
     balance_updated = Signal(BankAccount)
@@ -18,8 +19,10 @@ class AccountDetailsWindow(DetailsWindow):
     def __init__(self, account: BankAccount) -> None:
         """
         Initializes a new instance of the ExtendedAccountDetails window.
+
         Args:
             account: The bank account to be displayed.
+            
         Returns:
             None
         """

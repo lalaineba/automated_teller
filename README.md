@@ -72,9 +72,11 @@ their account (like large transactions / low balance).
 ## Event-Driven Programming Paradigm
 
 Event-Driven Programming Paradigm is used in this application to handle events 
-performed by the user. Event handling is implemented in the 
-ClientLookupWindow class such that when a user selects an account in the list (signal), the program responds by displaying that account information (slot) 
-from the AccountDetailsWindow. This connection is created by using the connect method that connects the signal to the slot.
+performed by the user. Event handling is implemented in the ClientLookupWindow 
+class such that when a user selects an account in the list (signal), the 
+program responds by displaying that account information (slot) from the 
+AccountDetailsWindow. This connection is created by using the connect method 
+that connects the signal to the slot.
 Lastly, signaling is incorporated to the AccountDetailsWindow to signal
 the ClientLookupWindow when succesful transactions take place. Meaning, the 
 balance changes in AccountDetailsWindow will be reflected real time in the 
