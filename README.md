@@ -41,6 +41,13 @@ within the app. This assignment will bolster your understanding of event-driven
 programming as well as enhance your skills in data management, providing a 
 holistic approach to developing modern applications with PySide6.
 
+Assignment 5: Algorithms, Documentation and Distribution
+we will incorporate a filtering algorithm into the GUI application so that the 
+user can filter the bank account listing based on user-defined criteria. 
+The project will be wrapped up by generating html help files for each of the 
+classes based on the docstrings coded throughout the semester. The project will 
+be packaged up into a user-friendly installer such that it may be distributed 
+to users.
 
 ## Encapsulation
 Encapsulation was achieved in the BankAccount class by grouping the attributes 
