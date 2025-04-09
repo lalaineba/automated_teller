@@ -1,5 +1,5 @@
 __author__ = "ACE Faculty"
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 __credits__ = "Lalaine Balmediano"
 
 from PySide6.QtWidgets import QTableWidgetItem, QMessageBox
@@ -26,6 +26,7 @@ class ClientLookupWindow(LookupWindow):
         self.lookup_button.clicked.connect(self.__on_lookup_client)
         self.client_number_edit.textChanged.connect(self.__on_text_changed)
         self.account_table.cellClicked.connect(self.__on_select_account)
+        self.filter_button.clicked.connect(self.__on_filter_clicked)
 
     @Slot()
     def __on_lookup_client(self):
@@ -145,6 +146,32 @@ class ClientLookupWindow(LookupWindow):
             self.__accounts[account.account_number] = account
             update_data(account)
 
+    @Slot()
+    def __on_filter_clicked(self):
+        """
+        This method is a slot for the signal that occurs when the 
+        user clicks the Apply Filter button.
+        """
+        if self.filter_edit.text() == "Apply Filter":
+            filter_column =self.filter_combo_box.currentIndex()
+            filter_text = self.filter_edit.text()
+
+        # filter(filter_index, filter_text):
+        for row in range(self.account_table.rowCount()):
+            filter_item = self.account_table.item(row, filter_column)
+            if filter_text in filter_item.text():
+                self.account_table.setRowHidden(row, False)
+
+            else:
+                self.account_table.setRowHidden(row, False)
+            
+            self.__toggle_filter(True)
+
+        else:
+            self.__toggle_filter(False)
+
+
+            
 
         
         
