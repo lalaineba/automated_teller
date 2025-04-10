@@ -85,6 +85,8 @@ class ClientLookupWindow(LookupWindow):
                 row += 1
 
         self.account_table.resizeColumnsToContents()
+
+        self.__toggle_filter(False)
     
     @Slot()
     def __on_text_changed(self):
@@ -169,6 +171,38 @@ class ClientLookupWindow(LookupWindow):
 
         else:
             self.__toggle_filter(False)
+    
+    def __toggle_filter(self, filter_on: bool):
+        """
+        This method toggles the display of the filter widgets to indicate to 
+        the user whether or not the filtering is currently taking place.
+        
+        Args:
+            filter_on (bool): True if filtering is currently in place. False if
+            filtering is currently not in place. 
+        """
+        filter_on = self.filter_button.setEnabled(True)
+
+        if isinstance (filter_on, True):
+            self.filter_button.setText("Reset")
+            self.filter_combo_box.setEnabled(False)
+            self.filter_edit.setEnabled(False)
+            self.filter_label.setText("Data is Currently Filtered.")
+        
+        else: 
+            self.filter_button.setText("Apply Filter")
+            self.filter_combo_box.setEnabled(True)
+            self.filter_edit.setEnabled(True)
+            self.filter_label.setText("")
+            self.filter_combo_box.setCurrentIndex(0)
+        
+            for row in range(self.account_table.rowCount()):
+                self.account_table.setRowHidden(row, False)
+                self.filter_label.setText("Data is Not Currently Filtered.")
+            
+
+
+
 
 
             
