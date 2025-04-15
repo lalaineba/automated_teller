@@ -154,19 +154,19 @@ class ClientLookupWindow(LookupWindow):
         This method is a slot for the signal that occurs when the 
         user clicks the Apply Filter button.
         """
-        if self.filter_edit.text() == "Apply Filter":
-            filter_column =self.filter_combo_box.currentIndex()
-            filter_text = self.filter_edit.text()
+        if self.filter_button.text() == "Apply Filter":
+            filter_column = self.filter_combo_box.currentIndex()
+            filter_text = self.filter_edit.text().lower()
 
-        # filter(filter_index, filter_text):
-        for row in range(self.account_table.rowCount()):
-            filter_item = self.account_table.item(row, filter_column)
-            if filter_text in filter_item.text():
-                self.account_table.setRowHidden(row, False)
+            for row in range(self.account_table.rowCount()):
+                filter_item = self.account_table.item(row, filter_column)
 
-            else:
-                self.account_table.setRowHidden(row, False)
-            
+                if filter_text in filter_item.text().lower():
+                    self.account_table.setRowHidden(row, False)
+
+                else:
+                    self.account_table.setRowHidden(row, True)
+                
             self.__toggle_filter(True)
 
         else:
@@ -181,9 +181,9 @@ class ClientLookupWindow(LookupWindow):
             filter_on (bool): True if filtering is currently in place. False if
             filtering is currently not in place. 
         """
-        filter_on = self.filter_button.setEnabled(True)
+        self.filter_button.setEnabled(True)
 
-        if isinstance (filter_on, True):
+        if filter_on:
             self.filter_button.setText("Reset")
             self.filter_combo_box.setEnabled(False)
             self.filter_edit.setEnabled(False)
@@ -193,30 +193,9 @@ class ClientLookupWindow(LookupWindow):
             self.filter_button.setText("Apply Filter")
             self.filter_combo_box.setEnabled(True)
             self.filter_edit.setEnabled(True)
-            self.filter_label.setText("")
+            self.filter_edit.setText("")
             self.filter_combo_box.setCurrentIndex(0)
+            self.filter_label.setText("Data is Not Currently Filtered.")
         
             for row in range(self.account_table.rowCount()):
                 self.account_table.setRowHidden(row, False)
-                self.filter_label.setText("Data is Not Currently Filtered.")
-            
-
-
-
-
-
-            
-
-        
-        
-
-
-
-
-
-
-
-
-
-
-        
