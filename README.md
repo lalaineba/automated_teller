@@ -88,3 +88,10 @@ Lastly, signaling is incorporated to the AccountDetailsWindow to signal
 the ClientLookupWindow when succesful transactions take place. Meaning, the 
 balance changes in AccountDetailsWindow will be reflected real time in the 
 ClientLookupWindow.
+
+## Filtering
+
+Filtering is used in this application by iterating over each row in the account 
+table with certain filter criteria. This custom filtering algorithm lets users 
+select a column to filter, enter filter text in the edit field, and apply or 
+reset the filter with the toggle button.
